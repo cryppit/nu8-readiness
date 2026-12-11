@@ -52,6 +52,29 @@ class BranchState(unittest.TestCase):
         self.assertEqual(check.older_ids("nothing"), [])
 
 
+class ApiUrl(unittest.TestCase):
+    def test_github_file(self):
+        self.assertEqual(check.api_url("code", "o/r:a/Cargo.lock"),
+                         ("https://raw.githubusercontent.com/o/r/HEAD/a/Cargo.lock", "https://github.com/o/r/blob/HEAD/a/Cargo.lock"))
+
+    def test_gitlab_file(self):
+        # THORChain and Maya keep their code on GitLab: a `gitlab.com/` ref reads the default branch's raw file there.
+        self.assertEqual(check.api_url("branch", "gitlab.com/thorchain/thornode:bifrost/x/signer.go"),
+                         ("https://gitlab.com/thorchain/thornode/-/raw/HEAD/bifrost/x/signer.go",
+                          "https://gitlab.com/thorchain/thornode/-/blob/HEAD/bifrost/x/signer.go"))
+
+    def test_gitlab_only_for_files(self):
+        for kind in ("fix", "blocker", "release", "context"):
+            with self.assertRaises(ValueError):
+                check.api_url(kind, "gitlab.com/o/r#1")
+
+    def test_raw_files_come_back_as_text(self):
+        self.assertTrue(check.is_raw_file("https://raw.githubusercontent.com/o/r/HEAD/f"))
+        self.assertTrue(check.is_raw_file("https://gitlab.com/o/r/-/raw/HEAD/f"))
+        self.assertFalse(check.is_raw_file("https://api.github.com/repos/o/r/pulls/1"))
+        self.assertFalse(check.is_raw_file("https://gitlab.com/o/r/-/blob/HEAD/f"))
+
+
 class SignalState(unittest.TestCase):
     def test_pull_request_states(self):
         self.assertEqual(check.signal_state("fix", pr("open")), "open")
@@ -169,6 +192,8 @@ class Evaluate(unittest.TestCase):
                 {"id": "e", "name": "Manual E", "category": "Wallet", "note": "n", "signals": [
                     {"kind": "manual", "label": "Branch ID from the node", "url": "https://example.org/x", "checked": "2026-12-11"}],
                  "sapling": {"kind": "refuses", "text": "t", "source": "https://example.org/s", "checked": "2026-12-11"}},
+                {"id": "f", "name": "Service F", "category": "Bridge", "note": "n", "signals": [
+                    {"kind": "branch", "ref": "gitlab.com/o/f:src/signer.go"}]},
             ],
             "unchecked": [{"name": "X", "url": "https://example.org/x"}],
         }
@@ -179,6 +204,7 @@ class Evaluate(unittest.TestCase):
             "https://api.github.com/repos/o/c/pulls/7": pr("open"),
             "https://raw.githubusercontent.com/o/c/HEAD/Cargo.lock": 'name = "zcash_protocol"\nversion = "0.11.0"\n',
             "https://api.blockchair.com/zcash/stats": {"data": {"best_block_height": 3_670_000}},
+            "https://gitlab.com/o/f/-/raw/HEAD/src/signer.go": 'branch, err := consensus.PaymentState(height)',
         }
 
         def fake_fetch(url):
@@ -198,12 +224,15 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(rows["d"]["status"], "unknown")
         self.assertEqual(rows["d"]["signals"][0]["state"], "error")
         self.assertEqual(rows["e"]["status"], "watch")
+        self.assertEqual(rows["f"]["status"], "watch")
+        self.assertEqual(rows["f"]["signals"][0]["state"], "none")
+        self.assertEqual(rows["f"]["signals"][0]["url"], "https://gitlab.com/o/f/-/blob/HEAD/src/signer.go")
         self.assertEqual(rows["e"]["sapling"]["kind"], "refuses")
         self.assertNotIn("sapling", rows["a"])
         self.assertEqual(out["chain"]["tip"], 3_670_000)
         self.assertEqual(out["branch_id"], "0x42E13092")
         self.assertEqual(out["checked_at"], "2026-12-11T06:00:00Z")
-        self.assertEqual(out["counts"], {"ready": 1, "in-review": 1, "not-ready": 1, "watch": 1, "unknown": 1})
+        self.assertEqual(out["counts"], {"ready": 1, "in-review": 1, "not-ready": 1, "watch": 2, "unknown": 1})
         self.assertEqual(out["unchecked"], [{"name": "X", "url": "https://example.org/x"}])
 
     def test_chain_failure_is_reported_not_guessed(self):
@@ -256,8 +285,10 @@ class TargetsFile(unittest.TestCase):
                 elif s["kind"] == "code":
                     self.assertIn(s["means"], ("ready", "not-ready"), r["id"])
                     re.compile(s["pattern"])
-                else:
-                    self.assertRegex(s["ref"], r"^[\w.-]+/[\w.-]+[#@:].+", r["id"])
+                if s["kind"] in ("code", "branch"):
+                    self.assertRegex(s["ref"], r"^(gitlab\.com/)?[\w.-]+/[\w.-]+:.+", r["id"])
+                elif s["kind"] != "manual":
+                    self.assertRegex(s["ref"], r"^[\w.-]+/[\w.-]+[#@].+", r["id"])
             self.assertEqual(check.evidence_problems(r.get("evidence", [])), [], r["id"])
             if "sapling" in r:
                 self.assertEqual(check.sapling_problems(r["sapling"]), [], r["id"])
@@ -268,6 +299,8 @@ class TargetsFile(unittest.TestCase):
                 if e["url"].startswith("https://github.com/") and "/blob/" in e["url"]:
                     self.assertNotIn("/blob/HEAD/", e["url"], r["id"])
                     self.assertNotIn("/blob/main/", e["url"], r["id"])
+                if e["url"].startswith("https://gitlab.com/") and "/-/blob/" in e["url"]:
+                    self.assertRegex(e["url"], r"/-/blob/[0-9a-f]{40}/|/-/blob/v[\d.]+/", r["id"])
 
     def test_unchecked_list_is_links(self):
         for u in self.targets["unchecked"]:

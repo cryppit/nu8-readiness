@@ -35,7 +35,8 @@ Each row in [`targets.json`](targets.json) lists signals; `check.py` reads them 
 | Unknown | A lookup failed. A failed lookup never counts either way, and a failed fix lookup can't make a row Not ready |
 
 Signal kinds: `branch` (new for NU8: `owner/repo:path` on the default branch, searched for `0x42E13092` with or
-without a Rust `_`, else for the older IDs), `code` (a regex that `means` ready or not-ready), `blocker` (issue),
+without a Rust `_`, else for the older IDs; a `gitlab.com/owner/repo:path` ref reads a GitLab project, as for THORChain
+and Maya), `code` (a regex that `means` ready or not-ready), `blocker` (issue),
 `fix` (PR), `release` (`owner/repo@tag`), `context` (shown, never decides), `manual` (a dated note with a link).
 
 Every row also has `evidence`: the file lines, tags and issues read by hand on 11 Dec, pinned to a commit or tag.
@@ -64,10 +65,13 @@ The page warns when `data/status.json` is more than 8 hours old.
 - Zebra's own halts: 7.3.0 stops after Mainnet block 3,676,768 (about 14 Dec), 8.0.0-rc.0 after 3,680,355 (about
   15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec). Source: `end_of_support.rs` at each tag.
 - Rows that take the branch ID from a node or the caller (Brave, Gem, Trust Wallet Core, Trezor firmware, KeepKey's
-  v5 path) are Watch: they follow NU8 only if the node or app does, and v7 parsing wasn't checked.
+  v5 path, THORChain) are Watch: they follow NU8 only if the node or app does, and v7 parsing wasn't checked.
 - A row's `code`/`branch` signal reads the default branch at check time; the pinned `evidence` is what was read on
   11 Dec. A release users can install may lag the default branch.
-- NU7-board projects not yet checked for NU8 are listed in `targets.json` under `unchecked`, with no status.
+- NU7-board projects not yet checked for NU8 are listed in `targets.json` under `unchecked`, with no status. As of
+  11 Dec every one of them has a row.
+- SwapKit's SDK source is private: its row reads the published `@swapkit/utxo-signer` npm package. Trust Wallet's
+  extension source isn't public either: its row is a dated note.
 
 ## Licence
 

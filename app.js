@@ -140,7 +140,8 @@ function saplingList() {
 }
 
 function uncheckedList() {
-  $("unchecked-list").replaceChildren(...(data.unchecked || []).map((u) => el("li", {}, el("a", { href: u.url, rel: "noopener" }, u.name))));
+  const items = (data.unchecked || []).map((u) => el("li", {}, el("a", { href: u.url, rel: "noopener" }, u.name)));
+  $("unchecked-list").replaceChildren(...(items.length ? items : [el("li", {}, "None: every project from the NU7 board now has a row.")]));
 }
 
 function openFromHash() {

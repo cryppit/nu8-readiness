@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """NU8 readiness checker: reads targets.json, asks GitHub and a public Zcash explorer, writes data/status.json.
 
-Read-only by construction: HTTP GETs only (GitHub REST, raw.githubusercontent.com, Blockchair stats). Nothing is
-posted, signed or sent. Python stdlib only. A GITHUB_TOKEN in the environment raises GitHub's rate limit; a run without
-one makes about 20 GitHub API calls (the unauthenticated limit is 60 an hour).
+Read-only by construction: HTTP GETs only (GitHub REST, raw.githubusercontent.com, GitLab raw files, Blockchair
+stats). Nothing is posted, signed or sent. Python stdlib only. A GITHUB_TOKEN in the environment raises GitHub's rate
+limit; a run without one makes about 20 GitHub API calls (the unauthenticated limit is 60 an hour).
 
 Usage: python3 -I check.py [--targets targets.json] [--out data/status.json]
 """
@@ -50,13 +50,24 @@ def http_json(url: str) -> Any:
     if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
-        # A source file (raw.githubusercontent.com) comes back as text, everything else as JSON.
-        return r.read().decode() if url.startswith("https://raw.githubusercontent.com/") else json.load(r)
+        # A source file (raw.githubusercontent.com or a GitLab raw file) comes back as text, everything else as JSON.
+        return r.read().decode() if is_raw_file(url) else json.load(r)
+
+
+def is_raw_file(url: str) -> bool:
+    """A source file's raw text (GitHub or GitLab), as opposed to an API answer in JSON."""
+    return url.startswith("https://raw.githubusercontent.com/") or (url.startswith("https://gitlab.com/") and "/-/raw/" in url)
 
 
 def api_url(kind: str, ref: str) -> tuple[str, str]:
     """(fetch URL, human URL) for `owner/repo#n` (issue or PR), `owner/repo@tag` (release) or `owner/repo:path` (a
-    file on the default branch, for `code` and `branch` signals)."""
+    file on the default branch, for `code` and `branch` signals). A file ref may start with `gitlab.com/` for projects
+    hosted on GitLab (THORChain, Maya); GitLab refs are files only, never issues, PRs or releases."""
+    if ref.startswith("gitlab.com/"):
+        if kind not in ("code", "branch"):
+            raise ValueError(f"GitLab refs are files only (code or branch), not {kind}: {ref}")
+        repo, path = ref[len("gitlab.com/"):].split(":", 1)
+        return f"https://gitlab.com/{repo}/-/raw/HEAD/{path}", f"https://gitlab.com/{repo}/-/blob/HEAD/{path}"
     if kind == "release":
         repo, tag = ref.split("@", 1)
         return f"https://api.github.com/repos/{repo}/releases/tags/{tag}", f"https://github.com/{repo}/releases/tag/{tag}"

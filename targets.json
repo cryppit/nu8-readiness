@@ -785,56 +785,338 @@
      "checked": "2026-12-11"
     }
    ]
+  },
+  {
+   "id": "trust-wallet-extension",
+   "name": "Trust Wallet browser extension",
+   "category": "Wallet",
+   "note": "The extension's source isn't public. The Chrome Web Store lists version 26.48.2 (updated 30 Nov). Wallet Core takes the branch ID from the app (see the Trust Wallet Core row), so which branch ID the extension passes after NU8 couldn't be checked. On the NU7 board, users reported (12 and 14 Nov, wallet-core #4910) that extension 26.45.1 still signed ZEC as v4.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Chrome Web Store: 26.48.2, updated 30 Nov; source not public",
+     "url": "https://chromewebstore.google.com/detail/trust-wallet/egjidjbpglichdcondbcbdnbeeppgdph",
+     "checked": "2026-12-11"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU7-era user reports: extension 26.45.1 signed v4",
+     "url": "https://github.com/trustwallet/wallet-core/issues/4910",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "thorchain",
+   "name": "THORChain (Bifrost ZEC client)",
+   "category": "Swap service",
+   "note": "Bifrost reads the branch ID from its Zcash node's getblockchaininfo upgrade schedule at the agreed height and signs v5 or v6 with it; no branch ID is hard-coded for signing (the only constant, NU6.3's, only decides when v6 may be built). It follows NU8 if its node does. The develop branch's mocknet still runs Zebra 6.4.2; which node version production signers run wasn't checked.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "gitlab.com/thorchain/thornode:bifrost/pkg/chainclients/utxo/signer.go",
+     "label": "Signer: branch ID from the node"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "signer.go: getblockchaininfo, then PaymentState picks the branch",
+     "url": "https://gitlab.com/thorchain/thornode/-/blob/ba50c562f0b46d3af58b8c533819ec0b1675de95/bifrost/pkg/chainclients/utxo/signer.go#L212",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "consensus.go: branch = the upgrade active at the agreed height",
+     "url": "https://gitlab.com/thorchain/thornode/-/blob/ba50c562f0b46d3af58b8c533819ec0b1675de95/bifrost/pkg/chainclients/utxo/zcash/consensus.go#L44",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "mocknet: zfnd/zebra:6.4.2",
+     "url": "https://gitlab.com/thorchain/thornode/-/blob/ba50c562f0b46d3af58b8c533819ec0b1675de95/build/docker/docker-compose.yml#L1243",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "maya",
+   "name": "Maya Protocol (Bifrost ZEC signer)",
+   "category": "Swap service",
+   "note": "Bifrost takes the branch ID from its node's upgrade schedule, but its Rust signer (chain/zec) checks it with BranchId::try_from from zcash_protocol =0.11.0-pre.1, which has no NU8. Once the node reports 0x42E13092, signing fails with \"unsupported consensus branch id\" (it fails closed: nothing wrong is broadcast).",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "gitlab.com/mayachain/mayanode:chain/zec/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Cargo.toml: zcash_protocol =0.11.0-pre.1",
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/chain/zec/Cargo.toml#L54",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "tx.rs: BranchId::try_from(ptx.branch_id)",
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/chain/zec/src/tx.rs#L535",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "signer.go: branch ID from the node's schedule",
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/bifrost/pkg/chainclients/zcash/signer.go#L1810",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "swapkit",
+   "name": "SwapKit (@swapkit/utxo-signer)",
+   "category": "Swap service",
+   "note": "The Zcash toolbox picks the branch ID by height from @swapkit/utxo-signer's table, which ends at NU7 (0x77190AD9). SwapKit's SDK source is private, so this reads the published npm package 3.4.1 (3 Dec), which @swapkit/toolboxes 7.0.0 (9 Dec) and the public swapkit/wallets lock file use.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "swapkit/wallets:bun.lock",
+     "pattern": "\"@swapkit/utxo-signer@3\\.4\\.1\"",
+     "means": "not-ready",
+     "label": "@swapkit/utxo-signer 3.4.1 (branch table ends at NU7)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "utxo-signer 3.4.1: ZcashConsensusBranchId ends at NU7 (1998129881 = 0x77190AD9)",
+     "url": "https://unpkg.com/@swapkit/utxo-signer@3.4.1/dist/types/zcash.d.ts",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "wallets bun.lock: @swapkit/utxo-signer@3.4.1",
+     "url": "https://github.com/swapkit/wallets/blob/1eb4ca3eb518a3e4f562d935c67f1acb3bce31d4/bun.lock#L1419",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "noir",
+   "name": "Noir Wallet",
+   "category": "Wallet",
+   "note": "The extension pins its Zcash engine (NoirWallet/zcash-wallet-wasm) at 0d2afe5, which vendors librustzcash with zcash_protocol 0.11.0: its BranchId table ends at NU7. The engine's main branch (6 Dec) is the same.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "NoirWallet/zcash-wallet-wasm:librustzcash/components/zcash_protocol/src/consensus.rs",
+     "label": "Vendored zcash_protocol branch IDs"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Extension pins engine source 0d2afe5",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/4d8234045ed8864f410e2179fbef464b3836ceaf/packages/extension/src/lib/wasm-pkg/wasm-integrity.json#L6",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Engine at 0d2afe5: last branch ID NU7 0x7719_0ad9",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/0d2afe527ff7bff0c9426fcfdf3b151f5872215d/librustzcash/components/zcash_protocol/src/consensus.rs#L909",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zapp",
+   "name": "Zapp (iOS SDK fork)",
+   "category": "Wallet SDK",
+   "note": "The fork's main branch (last commit 18 Aug) locks zcash_protocol 0.10.4 and downloads libzcashlc from the official SDK's 2.8.0-rc.2 release: no NU7 or NU8.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "JustZappIt/zcash-swift-wallet-sdk:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.10.4",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/31a35c5612f3304320ac614609cad64ed836031e/Cargo.lock#L8156",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "libzcashlc from 2.8.0-rc.2",
+     "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk/blob/31a35c5612f3304320ac614609cad64ed836031e/Package.swift#L33",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zns-mint",
+   "name": "ZNS mint",
+   "category": "Service",
+   "note": "The mint builds its name-record transactions itself with zcash_primitives' Builder for the target height, on zcash_protocol 0.11.0, which has no NU8: after NU8 activates it would pick an earlier branch ID.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "zcashme/zns-mint:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/zcashme/zns-mint/blob/70ac2d7e4536b07a3bcf0912cf03049f4d44a12d/Cargo.lock#L4673",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Builder::new(NETWORK, target_height, ...)",
+     "url": "https://github.com/zcashme/zns-mint/blob/70ac2d7e4536b07a3bcf0912cf03049f4d44a12d/mint/src/mint/note/assemble.rs#L125",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "sovright",
+   "name": "sovright mining-infra",
+   "category": "Mining",
+   "note": "The coinbase takes its branch ID from the node's block template. The block relay computes txids with zcash_primitives on zcash_protocol 0.11.0, which can't read a v5 or v6 transaction carrying 0x42E13092: it falls back to double-SHA256, so a block with NU8 transactions fails the relay's merkle check.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "sovright/mining-infra:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/sovright/mining-infra/blob/127a30aa5b4599cf8d40e56feed9143d7bacef87/Cargo.lock#L5572",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "merkle.rs: Transaction::read, else sha256d",
+     "url": "https://github.com/sovright/mining-infra/blob/127a30aa5b4599cf8d40e56feed9143d7bacef87/crates/sovright-relay/src/merkle.rs#L77",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "gleec",
+   "name": "GLEEC / Komodo DeFi Framework",
+   "category": "Wallet",
+   "note": "The coins config gives ZEC txversion 4 with NU6.3's branch ID 0x37a5165b (and the pre-NU7 75-second block time). No NU7 or NU8 entry.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "GLEECBTC/coins:coins",
+     "pattern": "(?i)\"coin\": \"ZEC\",[^{}]*\"consensus_branch_id\": \"0x42e13092\"",
+     "means": "ready",
+     "label": "ZEC entry names NU8's branch ID"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "ZEC: consensus_branch_id 0x37a5165b, txversion 4",
+     "url": "https://github.com/GLEECBTC/coins/blob/56f984f9c0b415e958d994b328478334c32feced/coins#L15831-L15834",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zchat",
+   "name": "ZChat (Android)",
+   "category": "Wallet",
+   "note": "ZChat 2.13.0 (17 Nov) builds against its own SDK build 3.0.0-nu7-zchat.3, made \"on the stable NU7 crates\"; the build refuses any other SDK version. Stable crates have no NU8 (only zcash_protocol 0.12.0-pre does). The SDK build's source isn't public.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "decentrathai/zchat-android:gradle.properties",
+     "pattern": "ZCASH_SDK_VERSION=3\\.0\\.0-nu7-zchat\\.",
+     "means": "not-ready",
+     "label": "SDK 3.0.0-nu7-zchat.N (NU7 crates)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "ZCASH_SDK_VERSION=3.0.0-nu7-zchat.3",
+     "url": "https://github.com/decentrathai/zchat-android/blob/479a084d38016b4a6f5bfb1ec3e437cd8b52eeca/gradle.properties#L223",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "\"our own build of the official MIT SDK on the stable NU7 crates\"",
+     "url": "https://github.com/decentrathai/zchat-android/blob/479a084d38016b4a6f5bfb1ec3e437cd8b52eeca/settings.gradle.kts#L90",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zcash-mit-sdks",
+   "name": "Original Zcash Android and Swift SDKs (MIT)",
+   "category": "Wallet SDK",
+   "note": "Unmaintained: both READMEs carry an End of Support notice (development moved to the Zodl SDKs) and both end at 4.0.0. Their lock files have zcash_protocol 0.10.5 (Android) and 0.10.4 (Swift): no NU7 or NU8. Apps still on them need to move.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "zcash/zcash-android-wallet-sdk:backend-lib/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "code",
+     "ref": "zcash/zcash-swift-wallet-sdk:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Android: End of Support",
+     "url": "https://github.com/zcash/zcash-android-wallet-sdk/blob/a95780ac00e0198c111c6e701126e6688f64a12a/README.md#L4",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Android: zcash_protocol 0.10.5",
+     "url": "https://github.com/zcash/zcash-android-wallet-sdk/blob/a95780ac00e0198c111c6e701126e6688f64a12a/backend-lib/Cargo.lock#L7827",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Swift: End of Support",
+     "url": "https://github.com/zcash/zcash-swift-wallet-sdk/blob/ebd0adda8e7328f4ca2c988fb615a222f54f14f3/README.md#L5",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Swift: zcash_protocol 0.10.4",
+     "url": "https://github.com/zcash/zcash-swift-wallet-sdk/blob/ebd0adda8e7328f4ca2c988fb615a222f54f14f3/Cargo.lock#L7514",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zondax-ledger",
+   "name": "Zondax Ledger app (ledger-zcash)",
+   "category": "Hardware wallet",
+   "note": "The sighash personalization hard-codes NU6's branch ID 0xC8E71055 (as bytes 55 10 E7 C8). Last commit 12 Feb 2025.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "Zondax/ledger-zcash:app/src/refactor/sighash.c",
+     "pattern": "(?i)0x92,\\s*0x30,\\s*0xE1,\\s*0x42",
+     "means": "ready",
+     "label": "Sighash names NU8's branch ID (bytes 92 30 E1 42)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "CONSENSUS_BRANCH_ID_NU6 = {0x55, 0x10, 0xE7, 0xC8}",
+     "url": "https://github.com/Zondax/ledger-zcash/blob/d8c549c55a2f9c8e13ae50eca3212301034c142d/app/src/refactor/sighash.c#L39",
+     "checked": "2026-12-11"
+    }
+   ]
   }
  ],
- "unchecked": [
-  {
-   "name": "Trust Wallet browser extension",
-   "url": "https://github.com/trustwallet/wallet-core/issues/4910"
-  },
-  {
-   "name": "THORChain ZEC",
-   "url": "https://gitlab.com/thorchain/thornode"
-  },
-  {
-   "name": "Maya Protocol ZEC",
-   "url": "https://gitlab.com/mayachain/mayanode"
-  },
-  {
-   "name": "SwapKit",
-   "url": "https://github.com/swapkit/wallets"
-  },
-  {
-   "name": "Noir Wallet",
-   "url": "https://github.com/NoirWallet/noir-wallet"
-  },
-  {
-   "name": "Zapp (iOS SDK fork)",
-   "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk"
-  },
-  {
-   "name": "ZNS mint",
-   "url": "https://github.com/zcashme/zns-mint"
-  },
-  {
-   "name": "sovright mining-infra",
-   "url": "https://github.com/sovright/mining-infra"
-  },
-  {
-   "name": "GLEEC / Komodo DeFi Framework",
-   "url": "https://github.com/GLEECBTC/coins"
-  },
-  {
-   "name": "ZChat (Android)",
-   "url": "https://github.com/decentrathai/zchat-android"
-  },
-  {
-   "name": "Original Zcash Android and Swift SDKs (MIT)",
-   "url": "https://github.com/zcash/zcash-android-wallet-sdk"
-  },
-  {
-   "name": "Zondax Ledger app (ledger-zcash)",
-   "url": "https://github.com/Zondax/ledger-zcash"
-  }
- ]
+ "unchecked": []
 }
