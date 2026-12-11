@@ -1,0 +1,840 @@
+{
+ "about": "Rows the checker evaluates for NU8 (ZIP 280, Draft). Signal kinds: branch (owner/repo:path on the default branch: names NU8's 0x42E13092 = ready, names only earlier branch IDs = not ready, names none = watch), code (a regex that means ready or not-ready), blocker (issue: open = not ready), fix (PR: merged = ready, open = in review), release (owner/repo@tag published = ready), context (shown, never decides), manual (a dated note with a link). `evidence` lists the pinned lines read by hand on 2026-12-11; `sapling` is a ZIP 219 note. Source-checked, not real sends.",
+ "rows": [
+  {
+   "id": "zebra",
+   "name": "Zebra node",
+   "category": "Node",
+   "note": "Zebra 8.0.0-rc.0 (10 Dec) has NU8's branch ID 0x42E13092 and schedules NU8 on Testnet at block 4,726,000; it has no Mainnet NU8 height, so a later release must add one. It refuses to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "ZcashFoundation/zebra:zebra-chain/src/parameters/network_upgrade.rs",
+     "label": "Branch ID table"
+    },
+    {
+     "kind": "release",
+     "ref": "ZcashFoundation/zebra@v8.0.0-rc.0"
+    },
+    {
+     "kind": "context",
+     "ref": "ZcashFoundation/zebra#12796",
+     "label": "Set the NU8 Mainnet activation height"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU8 branch ID 0x42e13092 (8.0.0-rc.0)",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebra-chain/src/parameters/network_upgrade.rs#L251",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Testnet NU8 at 4,726,000",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebra-chain/src/parameters/constants.rs#L78",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Refuses a Sapling-only miner address",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebrad/src/commands/start.rs#L196",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "8.0.0-rc.0 halts after block 3,680,355",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebrad/src/components/sync/end_of_support.rs#L29",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "7.3.0 halts after block 3,676,768",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/v7.3.0/zebrad/src/components/sync/end_of_support.rs#L29",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "7.2.0 halts after block 3,684,728",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/v7.2.0/zebrad/src/components/sync/end_of_support.rs#L30",
+     "checked": "2026-12-11"
+    }
+   ],
+   "sapling": {
+    "kind": "refuses",
+    "text": "Zebra 8.0.0-rc.0 refuses to start on a network with an NU8 height if mining.miner_address has only a Sapling receiver, even before NU8 activates. Use an Orchard or transparent receiver.",
+    "source": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebrad/src/commands/start.rs#L196",
+    "checked": "2026-12-11"
+   }
+  },
+  {
+   "id": "zcashd-compat",
+   "name": "Zebra zcashd-compat sidecar",
+   "category": "Node",
+   "note": "The zcashd-compat sidecar that Zebra pins does not support NU8, so its zcashd stops following Testnet at block 4,726,000 (Zebra 8.0.0-rc.0 changelog). Open issue: pin a sidecar release that supports NU8.",
+   "signals": [
+    {
+     "kind": "blocker",
+     "ref": "ZcashFoundation/zebra#12819"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "8.0.0-rc.0 changelog: the sidecar does not support NU8",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/CHANGELOG.md#L12",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zakura",
+   "name": "Zakura node",
+   "category": "Node",
+   "note": "Zakura 1.9.2 and 1.9.3 (both 10 Dec) carry NU8's branch ID and Testnet height 4,726,000; 1.9.1 does not. 1.9.3 changes the authorization commitment of v7 transactions that spend transparent inputs, and its changelog says nodes on the previous rule compute a different block authorization root for blocks with those spends. No Mainnet NU8 height.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "zakura-core/zakura:crates/zakura-chain/src/parameters/network_upgrade.rs",
+     "label": "Branch ID table"
+    },
+    {
+     "kind": "release",
+     "ref": "zakura-core/zakura@v1.9.3"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU8 branch ID in 1.9.2",
+     "url": "https://github.com/zakura-core/zakura/blob/v1.9.2/crates/zakura-chain/src/parameters/network_upgrade.rs#L281",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "1.9.3 changelog: v7 authorization commitment change",
+     "url": "https://github.com/zakura-core/zakura/blob/v1.9.3/CHANGELOG.md#L20",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "librustzcash",
+   "name": "librustzcash (zcash_protocol)",
+   "category": "Signing library",
+   "note": "zcash_protocol on main has NetworkUpgrade::Nu8 and BranchId::Nu8 = 0x42E13092, with Testnet NU8 at 4,726,000 and no Mainnet height. Published as pre-releases only: zcash_protocol 0.12.0-pre.0 and 0.12.0-pre.1 (10 Dec). zcash_primitives' builder refuses Sapling deposits from NU8 (ZIP 219). Wallets built on 0.11 or earlier don't know NU8's branch ID.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "zcash/librustzcash:components/zcash_protocol/src/consensus.rs",
+     "label": "BranchId table"
+    },
+    {
+     "kind": "context",
+     "ref": "zcash/librustzcash#3546",
+     "label": "Set the NU8 Mainnet activation height"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "BranchId::Nu8 => 0x42e1_3092",
+     "url": "https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/components/zcash_protocol/src/consensus.rs#L850",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "Testnet NU8 at 4,726,000",
+     "url": "https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/components/zcash_protocol/src/consensus.rs#L412",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "zcash_protocol 0.12.0-pre.1 changelog",
+     "url": "https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/components/zcash_protocol/CHANGELOG.md#L13",
+     "checked": "2026-12-11"
+    }
+   ],
+   "sapling": {
+    "kind": "enforces",
+    "text": "zcash_primitives' transaction builder returns SaplingPoolDeposit for a transaction that would add value to the Sapling pool from NU8 activation.",
+    "source": "https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/zcash_primitives/src/transaction/builder.rs#L156",
+    "checked": "2026-12-11"
+   }
+  },
+  {
+   "id": "trust-wallet-core",
+   "name": "Trust Wallet Core",
+   "category": "Signing library",
+   "note": "Wallet Core has no branch-ID table: the app passes branch_id in the signing request, so readiness depends on each app passing 0x42E13092 after NU8. v5 transactions stay valid under NU8 (ZIP 280). Which branch ID Trust Wallet's apps pass wasn't checked.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "branch_id is supplied by the caller (signing_request.rs)",
+     "url": "https://github.com/trustwallet/wallet-core/blob/1bcc80a047e5c8a332b1a6a5eaa7f4245cb9b5ee/rust/chains/tw_zcash/src/modules/signing_request.rs#L34",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "bitgo",
+   "name": "BitGo (wasm-utxo)",
+   "category": "Custody",
+   "note": "wasm-utxo's network-upgrade table ends at NU7 (0x77190ad9); a test notes NU8 has no Mainnet height yet.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "BitGo/BitGoWASM:packages/wasm-utxo/src/zcash/mod.rs",
+     "label": "Upgrade table"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Last entry: NU7 0x77190ad9",
+     "url": "https://github.com/BitGo/BitGoWASM/blob/34f16c9fa87b4035cbb698084bc8c429917c9a64/packages/wasm-utxo/src/zcash/mod.rs#L135",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zelcore-utxo-lib",
+   "name": "ZelCore utxo-lib",
+   "category": "Signing library",
+   "note": "Branch IDs end at NU7_BRANCH_ID = 0x77190ad9.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "ZelCore-io/bitgo-utxo-lib-ts:src/bitgo/zcash/ZcashTransaction.ts"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU7_BRANCH_ID = 0x77190ad9",
+     "url": "https://github.com/ZelCore-io/bitgo-utxo-lib-ts/blob/79a827bd97a9a1d7e621e7bdb26ab35bb0b5f864/src/bitgo/zcash/ZcashTransaction.ts#L39",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "ledger-hw-app-btc",
+   "name": "Ledger hw-app-btc (JS library)",
+   "category": "Signing library",
+   "note": "createTransaction.ts writes the NU6.3 branch ID 0x37a5165b; it names neither NU7's nor NU8's.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "LedgerHQ/ledger-live:libs/ledgerjs/packages/hw-app-btc/src/createTransaction.ts"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "branchId.writeUInt32LE(0x37a5165b)",
+     "url": "https://github.com/LedgerHQ/ledger-live/blob/8845be21ba17db883bcc8db7e745b4bbbea393e2/libs/ledgerjs/packages/hw-app-btc/src/createTransaction.ts#L43",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "webzjs",
+   "name": "WebZjs (MetaMask Snap)",
+   "category": "Wallet",
+   "note": "Builds on zcash_protocol 0.10.0 and a pinned NU6.3-era librustzcash revision, which know neither NU7's nor NU8's branch ID.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "red-dev-inc/WebZjs:Cargo.toml",
+     "pattern": "zcash_protocol = \\{ version = \"0\\.(10|11)\\.",
+     "means": "not-ready",
+     "label": "zcash_protocol 0.10 or 0.11 (no NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol = 0.10.0",
+     "url": "https://github.com/red-dev-inc/WebZjs/blob/317d790f4a3af9da08f191c17e7c1b4269417ab4/Cargo.toml#L46",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zallet",
+   "name": "Zallet (zcashd wallet replacement)",
+   "category": "Wallet",
+   "note": "Open PR #1007 builds Zallet against the NU8 librustzcash pre-releases and Zebra for the NU8 Testnet (issue #1006). main still locks zcash_protocol 0.11.0. Its z_getaddressforaccount default Unified Address includes a Sapling receiver.",
+   "signals": [
+    {
+     "kind": "fix",
+     "ref": "zcash/zallet#1007"
+    },
+    {
+     "kind": "blocker",
+     "ref": "zcash/zallet#1006"
+    },
+    {
+     "kind": "code",
+     "ref": "zcash/wallet:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "main: zcash_protocol 0.11.0",
+     "url": "https://github.com/zcash/wallet/blob/7a6ac77f163caa76a58121769fb6ceadb208085d/Cargo.lock#L6093",
+     "checked": "2026-12-11"
+    }
+   ],
+   "sapling": {
+    "kind": "adds-sapling",
+    "text": "z_getaddressforaccount with no receiver types returns a Unified Address with Orchard, Sapling and P2PKH receivers. ZIP 219 says wallets SHOULD NOT create new Unified Addresses with a Sapling receiver.",
+    "source": "https://github.com/zcash/wallet/blob/7a6ac77f163caa76a58121769fb6ceadb208085d/zallet-core/src/components/json_rpc/methods/get_address_for_account.rs#L149",
+    "checked": "2026-12-11"
+   }
+  },
+  {
+   "id": "zodl-ios",
+   "name": "Zodl iOS (Swift SDK)",
+   "category": "Wallet SDK",
+   "note": "The Swift SDK on main pins librustzcash at 9a3ffd33 (zcash_protocol 0.11.0, no NU8) and its constants stop at nu7ConsensusBranchID. No NU8 change found in the SDK repository.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "zodl-inc/zodl-swift-wallet-sdk:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "branch",
+     "ref": "zodl-inc/zodl-swift-wallet-sdk:Sources/ZODLSwiftWalletSDK/Constants/ZcashSDK.swift",
+     "label": "SDK branch-ID constants"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/0571cb4e435fcb107541a59f71688268134e8a75/Cargo.lock#L8804",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "nu7ConsensusBranchID = 0x7719_0ad9",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/0571cb4e435fcb107541a59f71688268134e8a75/Sources/ZODLSwiftWalletSDK/Constants/ZcashSDK.swift#L153",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zodl-android",
+   "name": "Zodl Android (Android SDK)",
+   "category": "Wallet SDK",
+   "note": "The Android SDK's Rust backend locks zcash_protocol 0.11.0, which has no NU8. No NU8 change found in the SDK repository.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "zodl-inc/zodl-android-wallet-sdk:backend-lib/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/21e6931313e5711a045e107c4610853b53e78ab7/backend-lib/Cargo.lock#L8927",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zingolib",
+   "name": "Zingo (zingolib)",
+   "category": "Wallet",
+   "note": "Open PR #3322 enables NU8 (0x42e13092), Testnet height 4,726,000 and the ZIP 219 wallet rule. The dev branch still locks zcash_protocol 0.11.0.",
+   "signals": [
+    {
+     "kind": "fix",
+     "ref": "zingolabs/zingolib#3322"
+    },
+    {
+     "kind": "code",
+     "ref": "zingolabs/zingolib:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "dev: zcash_protocol 0.11.0",
+     "url": "https://github.com/zingolabs/zingolib/blob/2cf4cb347703390f42bce1e4da31c64cefa0a395/Cargo.lock#L11010",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zkool",
+   "name": "Zkool",
+   "category": "Wallet",
+   "note": "Open PR #1730 enables NU8 (0x42e13092), the ZIP 219 wallet rule and v7 sync guards. main pins a librustzcash fork revision with zcash_protocol 0.11.0 and no NU8.",
+   "signals": [
+    {
+     "kind": "fix",
+     "ref": "hhanh00/zkool2#1730"
+    },
+    {
+     "kind": "code",
+     "ref": "hhanh00/zkool2:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "main: zcash_protocol 0.11.0",
+     "url": "https://github.com/hhanh00/zkool2/blob/56cadefc801fa155e2434b246de5629d951b349e/Cargo.lock#L14912",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "Cake Wallet and Cupcake (ZEC)",
+   "category": "Wallet",
+   "note": "Open PR #3990 \"bump: NU8 ready\". Cake's Zcash support builds on the Zkool engine, which is itself in review for NU8 (#1730).",
+   "signals": [
+    {
+     "kind": "fix",
+     "ref": "cake-tech/cake_wallet#3990"
+    }
+   ]
+  },
+  {
+   "id": "nozy",
+   "name": "NozyWallet",
+   "category": "Wallet",
+   "note": "Spends on the NU8 Testnet use branch 0x42E13092 (src/nu8.rs); the wallet reads the activation height from lightwalletd and pins no Mainnet height. Its own zcash_protocol copy knows Nu8. The \"does not arrive\" wording quoted to us was not found in the README; not checked elsewhere.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "LEONINE-DAO/Nozy-wallet:src/nu8.rs"
+    },
+    {
+     "kind": "context",
+     "ref": "LEONINE-DAO/Nozy-wallet#400",
+     "label": "Encode NU8 receive addresses as revision 2"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU8_BRANCH_ID = 0x42E1_3092",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/88798b53d267a77c8c2d438d26eb445bd4fa5b84/src/nu8.rs#L18",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "vizor",
+   "name": "Vizor",
+   "category": "Wallet",
+   "note": "Merged 5 Dec (#1312): NU8 (0x42e13092) through minimal backport patches on its 5.4.0 librustzcash baseline; #1370 builds in Testnet's NU8 height and refuses Sapling deposits; #1378 prepares for the NU8 Testnet reset.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "chainapsis/vizor-wallet:rust/src/wallet/network_upgrade.rs",
+     "pattern": "NetworkUpgrade::Nu8",
+     "means": "ready",
+     "label": "Wallet reads the NU8 activation height"
+    },
+    {
+     "kind": "fix",
+     "ref": "chainapsis/vizor-wallet#1312"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU8 backport (0x42e13092)",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/c9a079eea560bdb92677aeb34646712f59a066ef/rust/Cargo.toml#L298",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "activation_height(NetworkUpgrade::Nu8)",
+     "url": "https://github.com/chainapsis/vizor-wallet/blob/c9a079eea560bdb92677aeb34646712f59a066ef/rust/src/wallet/network_upgrade.rs#L164",
+     "checked": "2026-12-11"
+    }
+   ],
+   "sapling": {
+    "kind": "refuses",
+    "text": "Vizor refuses to pay into Sapling after NU8 and shows the user a message (saplingDepositAfterNu8).",
+    "source": "https://github.com/chainapsis/vizor-wallet/blob/c9a079eea560bdb92677aeb34646712f59a066ef/lib/src/core/zcash/network_upgrade_hold.dart#L46",
+    "checked": "2026-12-11"
+   }
+  },
+  {
+   "id": "zafu",
+   "name": "Zafu (browser extension)",
+   "category": "Wallet",
+   "note": "The extension's branch-ID guard accepts NU6.3, NU7 or NU8 (0x42e13092), with NU8 taken from the node at send time; a test builds an NU8 send on the shipped WASM blob. Released versions weren't checked.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "rotkonetworks/zafu:apps/extension/src/workers/branch-ids.ts"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU8_BRANCH_HEX = '42e13092'",
+     "url": "https://github.com/rotkonetworks/zafu/blob/bea5c1d52616e0f99d3b6ebc9afa944a88744d76/apps/extension/src/workers/branch-ids.ts#L16",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "unstoppable",
+   "name": "Unstoppable Wallet (Android)",
+   "category": "Wallet",
+   "note": "Uses the Zodl Android SDK 6.0.0, whose backend has no NU8 (see the Zodl Android row).",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "horizontalsystems/unstoppable-wallet-android:gradle/libs.versions.toml",
+     "pattern": "zcashSdk = \"6\\.0\\.0\"",
+     "means": "not-ready",
+     "label": "Zodl Android SDK 6.0.0 (no NU8)"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcashSdk = 6.0.0",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/62e3eb8d96d9de5624bc744e023f8210c188a838/gradle/libs.versions.toml#L86",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "unstoppable-ios",
+   "name": "Unstoppable Wallet (iOS)",
+   "category": "Wallet",
+   "note": "Open issue #7483 (10 Dec): support NU8 so sending keeps working after activation. The app builds on a fork of the Zodl Swift SDK.",
+   "signals": [
+    {
+     "kind": "blocker",
+     "ref": "horizontalsystems/unstoppable-wallet-ios#7483"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Package.resolved: zodl-swift-wallet-sdk fork",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/1da5adb4d72308b873bbefe5ee33aeb8e04745de/Wallet.xcworkspace/xcshareddata/swiftpm/Package.resolved#L716",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "name": "Edge",
+   "category": "Wallet",
+   "note": "No NU8 branch ID or NU8 change in react-native-zcash (main, 28 Oct) or zcash-native (master, 28 Aug). Where Edge's live Zcash engine takes its branch ID from wasn't traced.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "react-native-zcash: no NU8 found",
+     "url": "https://github.com/EdgeApp/react-native-zcash/tree/c21947a25f2a75fbc1d0b5eb236e00b672c9ea7c",
+     "checked": "2026-12-11"
+    },
+    {
+     "kind": "manual",
+     "label": "zcash-native: no NU8 found",
+     "url": "https://github.com/EdgeApp/zcash-native/tree/290d7943cd4d2e347fee19b01dfa2ddc40959a96",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "brave",
+   "name": "Brave Wallet",
+   "category": "Wallet",
+   "note": "Brave takes the branch ID from its lightwalletd server (GetLightdInfo consensusBranchId) and hard-codes none, so it follows NU8 once that server's node does. Whether it reads v7 transactions wasn't checked.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Branch ID from lightwalletd, not hard-coded",
+     "url": "https://github.com/brave/brave-core/blob/96b8cfdc418814b64d8be0904ff853b4ca4524dd/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "gem-wallet",
+   "name": "Gem Wallet",
+   "category": "Wallet",
+   "note": "Gem takes the branch ID from its node (consensus.nextblock) and hard-codes none, so it follows NU8 once its node does. Whether it reads v7 transactions wasn't checked.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Branch ID from the node's nextblock",
+     "url": "https://github.com/gemwalletcom/wallet/blob/a874c6e9230a55a45e86292da465d0ea8b9634e1/core/crates/gem_zcash/src/provider/preload.rs#L23",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "shapeshift",
+   "name": "ShapeShift",
+   "category": "Wallet",
+   "note": "hdwallet-core hard-codes ZCASH_CONSENSUS_BRANCH_ID = 0x77190ad9 (NU7). Every send signed with it is invalid after NU8.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "shapeshift/web:packages/hdwallet-core/src/bitcoin.ts"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "ZCASH_CONSENSUS_BRANCH_ID = 0x77190ad9",
+     "url": "https://github.com/shapeshift/web/blob/3b18ea546c62d22b1baeff5c4c7ee9b4e157693e/packages/hdwallet-core/src/bitcoin.ts#L36",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "konclave",
+   "name": "Konclave (FROST group vault)",
+   "category": "Wallet",
+   "note": "The epoch table ends at NU7: 0x7719_0ad9.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "deegalabs/konclave:konclave-seal/src/epochs.rs"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "NU7: u32 = 0x7719_0ad9",
+     "url": "https://github.com/deegalabs/konclave/blob/4b492e1c52d576e3b59e65cbd52007de42b017f1/konclave-seal/src/epochs.rs#L178",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "ssp-wallet",
+   "name": "SSP Wallet (Flux)",
+   "category": "Wallet",
+   "note": "Its v5 test expects the library's Zcash network to map v5 to NU7's 0x77190ad9; no NU8 ID found.",
+   "signals": [
+    {
+     "kind": "branch",
+     "ref": "RunOnFlux/ssp-wallet:tests/lib/zcashV5.spec.ts",
+     "label": "v5 test: consensusBranchId[5]"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "expect(consensusBranchId[5]).toBe(0x77190ad9)",
+     "url": "https://github.com/RunOnFlux/ssp-wallet/blob/af53d58d52e05f850d5e5a81c863297e2801d6c8/tests/lib/zcashV5.spec.ts#L132",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "vultisig",
+   "name": "Vultisig",
+   "category": "Wallet",
+   "note": "No NU8 branch ID in Vultisig's Zcash files; its v5 golden test vectors use NU7's 0x77190ad9. Where the live branch ID comes from wasn't traced.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Golden vectors use 0x77190ad9",
+     "url": "https://github.com/vultisig/vultisig-android/blob/29a4004b5c53b901a65fbc3e9ef3773673043706/data/src/test/resources/zcash/zcash-v5-golden.json#L49",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone 3 firmware",
+   "category": "Hardware wallet",
+   "note": "Upstream master locks zcash_protocol 0.11.0, and the PCZT check turns an unknown branch ID into \"unsupported transaction format\", so NU8 PCZTs are refused. NU8 and Bonsai signing exists only in a Valar Group fork (valargroup/keystone3-firmware, e.g. #46 merged there, #45 open).",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "KeystoneHQ/keystone3-firmware:rust/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "context",
+     "ref": "valargroup/keystone3-firmware#45",
+     "label": "Fork PR: sign Bonsai and NU8 payments"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/4237f81bccaf325daf3cb682d938aa76869ac14f/rust/Cargo.lock#L5894",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "BranchId::try_from(...) → unsupported if unknown",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/4237f81bccaf325daf3cb682d938aa76869ac14f/rust/apps/zcash/src/pczt/mod.rs#L282",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "ledger-app",
+   "name": "Ledger Zcash app (LedgerHQ/app-zcash)",
+   "category": "Hardware wallet",
+   "note": "The app parses the branch ID with zcash_protocol 0.11.0's BranchId::try_from, which rejects 0x42E13092. The NU8 change is open only in a fork (valargroup/app-zcash#14); Zodl's pczt-ledger has an open NU8 PR (#31).",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "LedgerHQ/app-zcash:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "context",
+     "ref": "valargroup/app-zcash#14",
+     "label": "Fork PR: accept the NU8 branch id for v5 and v6"
+    },
+    {
+     "kind": "context",
+     "ref": "zodl-inc/pczt-ledger#31",
+     "label": "pczt-ledger on the NU8 librustzcash"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash_protocol 0.11.0",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/6ea9f7eba2eb07f2ab0f8e9fec4296f10d543485/Cargo.lock#L3592",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "BranchId::try_from(branch_id_raw)",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/6ea9f7eba2eb07f2ab0f8e9fec4296f10d543485/src/parser/pczt/common.rs#L134",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "ledger-live",
+   "name": "Ledger Live (ZEC)",
+   "category": "Wallet",
+   "note": "Open PR #26399 adds the NU8 activation height and v7 UTXO support. Its building blocks merged on 10 Dec: device-sdk-ts #2314 (signer-zcash accepts an NU8 height) and ledger-zcash-utils #82 (scans v7 transactions). The on-device Zcash app is a separate row.",
+   "signals": [
+    {
+     "kind": "fix",
+     "ref": "LedgerHQ/ledger-live#26399"
+    },
+    {
+     "kind": "context",
+     "ref": "LedgerHQ/device-sdk-ts#2314",
+     "label": "signer-zcash: accept an NU8 activation height"
+    }
+   ]
+  },
+  {
+   "id": "keepkey",
+   "name": "KeepKey firmware",
+   "category": "Hardware wallet",
+   "note": "No NU8 branch ID. For ordinary v5 sends the host supplies the branch ID and the firmware doesn't check it; its Ironwood and pool-crossing paths accept only NU6.3's 0x37A5165B.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Ironwood path: branch_id != 0x37A5165B is refused",
+     "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1038",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "trezor-firmware",
+   "name": "Trezor firmware",
+   "category": "Hardware wallet",
+   "note": "No branch-ID allow-list found: the host's branch_id goes into the signature hash. Readiness depends on the app (next row for Suite).",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Signer uses tx.branch_id from the host",
+     "url": "https://github.com/trezor/trezor-firmware/blob/4cce3b5915f5413ab654a99f4b309dba5431e12c/core/src/apps/zcash/signer.py#L110",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "trezor-suite",
+   "name": "Trezor Suite and Blockbook (ZEC)",
+   "category": "Wallet",
+   "note": "Suite takes the branch ID from Blockbook (its fallback is still NU7's 0x77190ad9). Blockbook has an open issue: v7 coinbase transactions (NU8) aren't recognised as coinbase.",
+   "signals": [
+    {
+     "kind": "blocker",
+     "ref": "trezor/blockbook#1964"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Fallback branch ID 0x77190ad9",
+     "url": "https://github.com/trezor/trezor-suite/blob/314e77e70d60050da4a874a5965cd864b1f4d5a6/packages/connect-core/src/api/bitcoin/applyZcashSignTxDefaultsIfZcash.ts#L15",
+     "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zaino",
+   "name": "Zaino (light-wallet indexer)",
+   "category": "Infrastructure",
+   "note": "No NU8 change found; the dev branch was last updated 28 Oct. Zaino stalled at NU7 on an unknown branch ID (NU7 board), so it needs checking before NU8.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "dev branch, last commit 28 Oct; no NU8 found",
+     "url": "https://github.com/zingolabs/zaino/tree/84e115affdac40808bc141fa56c8014f4705fd95",
+     "checked": "2026-12-11"
+    }
+   ]
+  }
+ ],
+ "unchecked": [
+  {
+   "name": "Trust Wallet browser extension",
+   "url": "https://github.com/trustwallet/wallet-core/issues/4910"
+  },
+  {
+   "name": "THORChain ZEC",
+   "url": "https://gitlab.com/thorchain/thornode"
+  },
+  {
+   "name": "Maya Protocol ZEC",
+   "url": "https://gitlab.com/mayachain/mayanode"
+  },
+  {
+   "name": "SwapKit",
+   "url": "https://github.com/swapkit/wallets"
+  },
+  {
+   "name": "Noir Wallet",
+   "url": "https://github.com/NoirWallet/noir-wallet"
+  },
+  {
+   "name": "Zapp (iOS SDK fork)",
+   "url": "https://github.com/JustZappIt/zcash-swift-wallet-sdk"
+  },
+  {
+   "name": "ZNS mint",
+   "url": "https://github.com/zcashme/zns-mint"
+  },
+  {
+   "name": "sovright mining-infra",
+   "url": "https://github.com/sovright/mining-infra"
+  },
+  {
+   "name": "GLEEC / Komodo DeFi Framework",
+   "url": "https://github.com/GLEECBTC/coins"
+  },
+  {
+   "name": "ZChat (Android)",
+   "url": "https://github.com/decentrathai/zchat-android"
+  },
+  {
+   "name": "Original Zcash Android and Swift SDKs (MIT)",
+   "url": "https://github.com/zcash/zcash-android-wallet-sdk"
+  },
+  {
+   "name": "Zondax Ledger app (ledger-zcash)",
+   "url": "https://github.com/Zondax/ledger-zcash"
+  }
+ ]
+}

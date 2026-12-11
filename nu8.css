@@ -1,0 +1,12 @@
+/* NU8 additions on top of the NU7 board's style.css. */
+.legend { margin-top: 12px; }
+.hint { color: var(--mute); font-size: 13px; margin: 10px 0 0; }
+.ev .pin { color: var(--mute); }
+.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.plain li a { display: inline-block; font-size: 13px; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+.plain li a:hover { color: var(--lime); border-color: var(--lime); }
+.c-scheduled { background: rgba(54, 208, 122, 0.08); color: rgba(54, 208, 122, 0.85); }
+.c-not-set { background: rgba(90, 96, 140, 0.2); color: var(--mute); }
+.sap-kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.sap-adds-sapling .sap-kind { color: var(--warn); }
+.sap-refuses .sap-kind, .sap-enforces .sap-kind { color: var(--yes); }

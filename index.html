@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>NU8 readiness · Cryppit</title>
+<meta name="description" content="Which Zcash wallets, signers, libraries and nodes know NU8, from their public source. Source-checked, not real sends. Keyless and read-only.">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04061a">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nu8.css">
+</head>
+<body data-page="home">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Cryppit NU8 readiness"><img src="icons/favicon.svg" alt="" width="28" height="28"><span>Crypp<b>it</b></span></a>
+    <span class="crumb">NU8 readiness</span>
+    <span class="checked" id="top-checked"></span>
+  </div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#dates">Dates</a><a href="#board">Board</a><a href="#sapling">Sapling</a><a href="#changes">What NU8 changes</a><a href="#unchecked">Not checked yet</a></div></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Is your Zcash wallet ready for NU8?</h1>
+    <p class="lede">NU8 activates on Testnet at block 4,726,000. It has no Mainnet height yet. From NU8, a transaction must commit to NU8's consensus branch ID <span class="mono">0x42E13092</span>, so software that only knows NU7's <span class="mono">0x77190AD9</span> signs transactions the network rejects. This board reads each project's public source for that ID.</p>
+    <p class="lede">For what to do as a user, and real-send tests after activation, see <a href="https://canishield.vercel.app/nu8">Can I Shield's NU8 page</a>.</p>
+    <div class="stamps"><span class="stamp">Source-checked, not real sends</span><span class="stamp">Keyless · read-only</span><span class="stamp">NU8 is a draft (ZIP 280)</span></div>
+  </section>
+
+  <section class="panel strip" aria-label="Network and board status">
+    <div class="strip-head">
+      <span class="live"><i aria-hidden="true"></i><span id="live-text">Loading the latest check…</span></span>
+      <span class="facts-inline">Branch ID <b class="mono">0x42E13092</b> · Testnet <b class="mono">4,726,000</b> · Mainnet <b>not set</b> · Mainnet tip <b class="mono" id="tip">…</b></span>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="Board status breakdown"></div>
+    <div class="tally" id="tally"></div>
+    <div id="banners"></div>
+  </section>
+
+  <h2 id="dates">Dates that matter</h2>
+  <p class="sub">Heights from ZIP 280 and from the end-of-support constants in each Zebra release. Times are estimates at 25 seconds a block.</p>
+  <ol class="cards" id="deadlines"></ol>
+
+  <h2 id="board">The board</h2>
+  <p class="sub">"Ready" means the project's current source names NU8's branch ID, or an NU8 change is merged or released. With no Mainnet height yet, every project still needs a release that carries it.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search a wallet, signer or node" aria-label="Search the board" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter by status" id="filters"></div>
+  </div>
+  <div class="panel board">
+    <div class="board-head" aria-hidden="true"><span>Project</span><span>Status</span><span>What we found</span><span>Evidence</span></div>
+    <div id="rows"><p class="empty">Loading the latest check…</p></div>
+  </div>
+  <div class="tally legend" id="legend"></div>
+
+  <h2 id="sapling">Sapling closes to new deposits</h2>
+  <p class="sub">ZIP 219 (Draft, part of NU8). From NU8 activation a transaction's Sapling value balance must not be negative, so value can leave the Sapling pool or move inside it, but not enter it, and coinbase can't pay a Sapling output. Wallets must not build a transaction with Sapling outputs funded from outside Sapling (transparent, Orchard or Ironwood inputs), and should stop putting Sapling receivers in new Unified Addresses. Paying a plain Sapling address (<span class="mono">zs1…</span>) from transparent or Orchard funds stops working.</p>
+  <ul class="cards" id="sapling-list"></ul>
+  <p class="hint">Only claims read in source on 11 December are listed. A wallet missing here wasn't checked; it is not a clean bill.</p>
+
+  <h2 id="changes">What NU8 changes</h2>
+  <ul class="facts">
+    <li class="panel"><b>New branch ID</b>0x42E13092 (NU7: 0x77190AD9). Signatures commit to it, so a send signed for NU7 is invalid from NU8. <a href="https://zips.z.cash/zip-0280">ZIP 280</a></li>
+    <li class="panel"><b>v7 transactions</b>A new extensible format, version group ID 0x8787A320. v5 and v6 stay valid, so a wallet can keep building v5 if it uses NU8's branch ID. <a href="https://zips.z.cash/zip-0248">ZIP 248</a></li>
+    <li class="panel"><b>Sapling closes to deposits</b>Value can leave Sapling, not enter it. <a href="https://zips.z.cash/zip-0219">ZIP 219</a></li>
+    <li class="panel"><b>Post-quantum transparent (Bonsai)</b>New PQ receivers (typecode 0x04, provisional) only in Revision 2 <span class="mono">tu</span> Unified Addresses, optionally with an Orchard receiver. <a href="https://zips.z.cash/zip-0273">ZIP 273</a> · <a href="https://zips.z.cash/zip-0274">ZIP 274</a> · <a href="https://zips.z.cash/zip-0333">ZIP 333</a></li>
+    <li class="panel"><b>Also in NU8</b>Removing funds from circulation (<a href="https://zips.z.cash/zip-0233">ZIP 233</a>), explicit fees in v7 (<a href="https://zips.z.cash/zip-2002">ZIP 2002</a>) and the Future Dev and Legal Defense Fund lockbox (<a href="https://zips.z.cash/zip-1018">ZIP 1018</a>).</li>
+    <li class="panel"><b>Peers</b>Minimum protocol version 170200 on Testnet and 170210 on Mainnet from NU8. <a href="https://zips.z.cash/zip-0280">ZIP 280</a></li>
+  </ul>
+
+  <h2 id="unchecked">Not checked for NU8 yet</h2>
+  <p class="sub">These were on the NU7 board. Nobody has read their source for NU8 yet, so they have no status here.</p>
+  <ul class="plain" id="unchecked-list"></ul>
+
+  <footer>
+    <p id="checked">Last checked: …</p>
+    <p>What this page reads: its own data file. The checker reads public GitHub (issues, pull requests, releases and default-branch files) and the Blockchair explorer for the Mainnet tip. Statuses come from source, not from sending funds.</p>
+    <p>NU8 and its ZIPs are drafts; heights, IDs and rules can change. Local first version, 11 December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
+  </footer>
+</main>
+<script src="nu8.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
