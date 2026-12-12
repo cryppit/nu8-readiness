@@ -1,11 +1,11 @@
 // NU8 readiness page. Everything is built with text nodes (el), never innerHTML: row data stays text.
 "use strict";
 const STALE_MS = 8 * 60 * 60 * 1000;
-const LABEL = { ready: "Ready", "in-review": "In review", "not-ready": "Not ready", watch: "Watch", unknown: "Unknown" };
+const LABEL = { ready: "NU8 compatible", "in-review": "In review", "not-ready": "Not ready", watch: "Watch", unknown: "Unknown" };
 const CSS = { ready: "fixed", "in-review": "in-review", "not-ready": "broken", watch: "watch", unknown: "unknown" };
 const GLYPH = { ready: "✓", "in-review": "◐", "not-ready": "✗", watch: "!", unknown: "?" };
 const MEANS = {
-  ready: "The current source names NU8's branch ID 0x42E13092, or an NU8 change is merged or released. A release with the Mainnet height is still to come.",
+  ready: "The current source names NU8's branch ID 0x42E13092, or an NU8 change is merged or released, so it can build transactions for NU8. This says nothing about post-quantum addresses, which have their own column. A release with the Mainnet height is still to come.",
   "in-review": "An NU8 change is open and not merged yet.",
   "not-ready": "The source names only earlier branch IDs, or an open issue shows the problem, and no fix is open.",
   watch: "No branch ID in the source either way: it comes from a node or the caller, or only a dated note exists.",
@@ -23,6 +23,20 @@ const SAPLING = {
   refuses: "Refuses Sapling deposits",
   enforces: "Enforces the rule",
 };
+// Post-quantum transparent addresses (ZIP 273), read by hand. A separate level from NU8 compatibility: a project
+// without them still works after NU8 activates.
+const PQ = { supports: "Supports", testing: "In testing", validates: "Validates", "not-yet": "Not yet", "n/a": "Not applicable" };
+const PQ_CSS = { supports: "fixed", testing: "in-review", validates: "fixed", "not-yet": "unknown", "n/a": "unknown" };
+const PQ_GLYPH = { supports: "✓", testing: "◐", validates: "✓", "not-yet": "–", "n/a": "–" };
+const PQ_MEANS = {
+  supports: "A stable release can create or derive, show, receive to and send from post-quantum transparent addresses.",
+  testing: "The support is in a pre-release or a Testnet build, not in a stable release yet.",
+  validates: "A node that checks and relays post-quantum transactions. It holds no keys, so it has no addresses.",
+  "not-yet": "We read the source and found no post-quantum address support. It still works at NU8 if it is NU8 compatible.",
+  "n/a": "The project has no transparent addresses at all, so post-quantum transparent addresses don't apply.",
+  none: "Nobody has read this project's source for post-quantum addresses yet.",
+};
+const TALLY = { ready: "NU8 compatible", "in-review": "in review", "not-ready": "not ready", watch: "watch", unknown: "unknown" };
 const DEADLINE_CSS = { scheduled: "scheduled", "not-set": "not-set", upcoming: "upcoming", passed: "passed" };
 const DEADLINE_LABEL = { scheduled: "Scheduled", "not-set": "Not set", upcoming: "Upcoming", passed: "Passed" };
 const DEADLINE_GLYPH = { scheduled: "✓", "not-set": "?", upcoming: "!", passed: "✓" };
@@ -62,6 +76,18 @@ function signalItem(s) {
   return el("li", {}, el("span", { class: "kind" }, KIND[s.kind] || s.kind),
     el("span", {}, el("a", { href: s.url, rel: "noopener" }, linkText), what), el("span", { class: "d" }, d));
 }
+function pqCell(r) {
+  const k = r.pq ? r.pq.kind : "none";
+  const label = r.pq ? PQ[k] || k : "Not checked";
+  return el("span", { class: "pq", title: `Post-quantum addresses: ${label}. ${PQ_MEANS[k] || ""}` },
+    el("span", { class: `cell c-${PQ_CSS[k] || "unknown"}`, "aria-hidden": "true" }, PQ_GLYPH[k] || "?"),
+    el("span", { class: "pq-l" }, el("span", { class: "pq-k" }, "PQ addresses: "), label));
+}
+function pqItem(p) {
+  return el("li", {}, el("span", { class: "kind" }, "PQ"),
+    el("span", {}, el("a", { href: p.source, rel: "noopener" }, PQ[p.kind] || p.kind), el("span", { class: "what" }, p.text)),
+    el("span", { class: "d" }, `checked ${short(p.checked)}`));
+}
 function evidenceItem(e) {
   return el("li", {}, el("span", { class: "kind" }, "Read"),
     el("span", {}, el("a", { href: e.url, rel: "noopener" }, e.label), el("span", { class: "what pin" }, "pinned commit or tag")),
@@ -72,17 +98,18 @@ function render() {
   const q = query.trim().toLowerCase();
   const list = data.rows
     .filter((r) => filter === "all" || r.status === filter)
-    .filter((r) => !q || `${r.name} ${r.category} ${r.note}`.toLowerCase().includes(q))
+    .filter((r) => !q || `${r.name} ${r.category} ${r.note} ${r.pq ? r.pq.text : ""}`.toLowerCase().includes(q))
     .sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.name.localeCompare(b.name));
   $("rows").replaceChildren(...list.map((r) => {
-    const n = r.signals.length + (r.evidence || []).length;
+    const n = r.signals.length + (r.evidence || []).length + (r.pq ? 1 : 0);
     return el("details", { class: "r", id: r.id },
       el("summary", {},
         el("span", { class: "name" }, r.name, el("small", {}, r.category)),
         el("span", { class: "st" }, cell(r.status), LABEL[r.status]),
+        pqCell(r),
         el("span", { class: "note" }, r.note),
         el("span", { class: "when" }, el("span", { class: "more" }, `${n} source${n === 1 ? "" : "s"}`))),
-      el("ul", { class: "ev" }, ...r.signals.map(signalItem), ...(r.evidence || []).map(evidenceItem)));
+      el("ul", { class: "ev" }, ...(r.pq ? [pqItem(r.pq)] : []), ...r.signals.map(signalItem), ...(r.evidence || []).map(evidenceItem)));
   }));
   if (!list.length) $("rows").append(el("p", { class: "empty" }, q ? `Nothing matches "${query.trim()}".` : "Nothing in this group right now."));
   for (const b of document.querySelectorAll("#filters button")) b.setAttribute("aria-pressed", String(b.dataset.f === filter));
@@ -90,6 +117,8 @@ function render() {
 
 function filters() {
   $("legend").replaceChildren(...ORDER.map((s) => el("span", { title: MEANS[s] }, cell(s), `${LABEL[s]}: ${MEANS[s]}`)));
+  $("pq-legend").replaceChildren(...[...Object.keys(PQ), "none"].map((k) => el("span", { title: PQ_MEANS[k] },
+    el("span", { class: `cell c-${PQ_CSS[k] || "unknown"}`, "aria-hidden": "true" }, PQ_GLYPH[k] || "?"), `${PQ[k] || "Not checked"}: ${PQ_MEANS[k]}`)));
   const all = el("button", { type: "button", class: "chip all", "data-f": "all", "aria-pressed": "true" }, `All ${data.rows.length}`);
   const chips = ORDER.filter((s) => s !== "unknown" || data.counts.unknown)
     .map((s) => el("button", { type: "button", class: "chip", "data-f": s, "aria-pressed": "false" }, cell(s), `${LABEL[s]} ${data.counts[s] || 0}`));
@@ -105,7 +134,8 @@ function strip() {
   $("checked").textContent = `Last checked: ${when(data.checked_at)}.`;
   $("top-checked").textContent = `checked ${short(day(data.checked_at))}, ${data.checked_at.slice(11, 16)} UTC`;
   $("tip").textContent = fmt(c.tip);
-  $("live-text").textContent = `${ready} of ${total} tracked projects know NU8 in their source`;
+  const pqOn = data.rows.filter((r) => r.pq && (r.pq.kind === "supports" || r.pq.kind === "testing")).length;
+  $("live-text").textContent = `${ready} of ${total} tracked projects are NU8 compatible in their source; ${pqOn} support post-quantum addresses or are testing them`;
   $("bar").setAttribute("aria-label", ORDER.map((s) => `${LABEL[s]} ${data.counts[s] || 0}`).join(", "));
   $("bar").replaceChildren(...["ready", "in-review", "watch", "unknown", "not-ready"].filter((s) => data.counts[s]).map((s) => {
     const b = el("span", { class: `b-${CSS[s]}`, title: `${LABEL[s]}: ${data.counts[s]}` });
@@ -113,7 +143,7 @@ function strip() {
     return b;
   }));
   $("tally").replaceChildren(...["ready", "in-review", "watch", "not-ready", "unknown"].filter((s) => s !== "unknown" || data.counts.unknown)
-    .map((s) => el("span", {}, cell(s), el("b", {}, String(data.counts[s] || 0)), LABEL[s].toLowerCase())));
+    .map((s) => el("span", {}, cell(s), el("b", {}, String(data.counts[s] || 0)), TALLY[s])));
   const banners = $("banners");
   if (stale()) banners.append(el("p", { class: "banner" }, `This data is from ${when(data.checked_at)}, more than 8 hours ago. Statuses may have changed.`));
   if (c.error) banners.append(el("p", { class: "banner" }, "The Mainnet tip could not be read in the last check."));

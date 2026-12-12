@@ -38,6 +38,7 @@ UA = "cryppit-nu8-readiness/0 (read-only; local)"
 STATUSES = ("ready", "in-review", "not-ready", "watch", "unknown")
 SAPLING_KEYS = ("kind", "text", "source", "checked")
 SAPLING_KINDS = ("adds-sapling", "refuses", "enforces")
+PQ_KINDS = ("supports", "testing", "validates", "not-yet", "n/a")  # post-quantum addresses (ZIP 273), read by hand
 EVIDENCE_KEYS = ("label", "url", "checked")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -146,11 +147,11 @@ def row_status(signals: list[dict]) -> str:
     return "unknown"
 
 
-def sapling_problems(block: dict) -> list[str]:
-    """What is wrong with a row's `sapling` block (ZIP 219: Sapling closes to new deposits at NU8)."""
+def block_problems(block: dict, kinds: tuple[str, ...]) -> list[str]:
+    """What is wrong with a hand-read row block: {kind, text, source, checked}."""
     problems = [f"unknown key {k!r}" for k in block if k not in SAPLING_KEYS]
-    if block.get("kind") not in SAPLING_KINDS:
-        problems.append(f"kind must be one of {', '.join(SAPLING_KINDS)}")
+    if block.get("kind") not in kinds:
+        problems.append(f"kind must be one of {', '.join(kinds)}")
     if not (isinstance(block.get("text"), str) and block["text"].strip()):
         problems.append("text must be a non-empty string")
     if not (isinstance(block.get("source"), str) and block["source"].startswith("https://")):
@@ -158,6 +159,16 @@ def sapling_problems(block: dict) -> list[str]:
     if not (isinstance(block.get("checked"), str) and DATE_RE.fullmatch(block["checked"])):
         problems.append("checked must be a YYYY-MM-DD date")
     return problems
+
+
+def sapling_problems(block: dict) -> list[str]:
+    """What is wrong with a row's `sapling` block (ZIP 219: Sapling closes to new deposits at NU8)."""
+    return block_problems(block, SAPLING_KINDS)
+
+
+def pq_problems(block: dict) -> list[str]:
+    """What is wrong with a row's `pq` block: post-quantum address support (ZIP 273), separate from NU8 compatibility."""
+    return block_problems(block, PQ_KINDS)
 
 
 def evidence_problems(items: list) -> list[str]:
@@ -217,7 +228,7 @@ def evaluate(targets: dict, fetch: Fetch, now: dt.datetime) -> dict:
                 out["error"] = re.sub(r"\s+", " ", str(e))[:160]
             signals.append(out)
         out_row = {**{k: row[k] for k in ("id", "name", "category", "note")}, "status": row_status(signals), "signals": signals}
-        for extra in ("evidence", "sapling"):
+        for extra in ("evidence", "sapling", "pq"):
             if extra in row:
                 out_row[extra] = row[extra]
         rows.append(out_row)

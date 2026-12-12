@@ -45,16 +45,17 @@
   <ol class="cards" id="deadlines"></ol>
 
   <h2 id="board">The board</h2>
-  <p class="sub">"Ready" means the project's current source names NU8's branch ID, or an NU8 change is merged or released. With no Mainnet height yet, every project still needs a release that carries it.</p>
+  <p class="sub">Two levels, read separately. <b>NU8 compatible</b> means the project's current source names NU8's branch ID, or an NU8 change is merged or released, so it can keep building transactions after NU8. <b>PQ addresses</b> means it also handles the new post-quantum transparent addresses (ZIP 273). Most projects only need the first before activation: a wallet without post-quantum addresses still works. With no Mainnet height yet, every project still needs a release that carries it.</p>
   <div class="controls">
     <input type="search" id="q" placeholder="Search a wallet, signer or node" aria-label="Search the board" autocomplete="off">
     <div class="chips" role="group" aria-label="Filter by status" id="filters"></div>
   </div>
   <div class="panel board">
-    <div class="board-head" aria-hidden="true"><span>Project</span><span>Status</span><span>What we found</span><span>Evidence</span></div>
+    <div class="board-head" aria-hidden="true"><span>Project</span><span>NU8</span><span>PQ addresses</span><span>What we found</span><span>Evidence</span></div>
     <div id="rows"><p class="empty">Loading the latest check…</p></div>
   </div>
   <div class="tally legend" id="legend"></div>
+  <div class="tally legend" id="pq-legend"></div>
 
   <h2 id="sapling">Sapling closes to new deposits</h2>
   <p class="sub">ZIP 219 (Draft, part of NU8). From NU8 activation a transaction's Sapling value balance must not be negative, so value can leave the Sapling pool or move inside it, but not enter it, and coinbase can't pay a Sapling output. Wallets must not build a transaction with Sapling outputs funded from outside Sapling (transparent, Orchard or Ironwood inputs), and should stop putting Sapling receivers in new Unified Addresses. Paying a plain Sapling address (<span class="mono">zs1…</span>) from transparent or Orchard funds stops working.</p>

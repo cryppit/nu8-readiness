@@ -27,7 +27,7 @@ const NU8 = (() => {
   // and including `height` and stops when the tip goes past it.
   const HALTS = [
     { release: "Zebra 7.3.0", height: 3_676_768, about: "about 14 December", tag: "v7.3.0", line: 29 },
-    { release: "Zebra 8.0.0-rc.0", height: 3_680_355, about: "about 15 December, 19:00 UTC", tag: "v8.0.0-rc.0", line: 29 },
+    { release: "Zebra 8.0.0-rc.0 and rc.1", height: 3_680_355, about: "about 15 December, 19:00 UTC", tag: "v8.0.0-rc.0", line: 29 },
     { release: "Zebra 7.2.0 and 7.0.0", height: 3_684_728, about: "about 17 December", tag: "v7.2.0", line: 30 },
   ];
 
@@ -57,7 +57,7 @@ const NU8 = (() => {
     const items = [
       { id: "nu8-testnet", title: "NU8 on Testnet", status: "scheduled",
         lines: [`Block ${fmt(NU8_TESTNET_HEIGHT)} (targeted for about 11 December 2026), with branch ID ${NU8_BRANCH_ID}.`,
-          "Zebra 8.0.0-rc.0 and Zakura 1.9.2 and later follow it. This board does not read the Testnet tip."],
+          "Zebra 8.0.0-rc.1 and Zakura 1.9.2 and later follow it (8.0.0-rc.0 left the chain at block 4,727,361). This board does not read the Testnet tip."],
         links: [{ text: "ZIP 280", href: ZIP }] },
       mainnet == null
         ? { id: "nu8-mainnet", title: "NU8 on Mainnet", status: "not-set",

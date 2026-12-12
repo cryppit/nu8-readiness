@@ -1,5 +1,5 @@
 {
- "about": "Rows the checker evaluates for NU8 (ZIP 280, Draft). Signal kinds: branch (owner/repo:path on the default branch: names NU8's 0x42E13092 = ready, names only earlier branch IDs = not ready, names none = watch), code (a regex that means ready or not-ready), blocker (issue: open = not ready), fix (PR: merged = ready, open = in review), release (owner/repo@tag published = ready), context (shown, never decides), manual (a dated note with a link). `evidence` lists the pinned lines read by hand on 2026-12-11; `sapling` is a ZIP 219 note. Source-checked, not real sends.",
+ "about": "Rows the checker evaluates for NU8 (ZIP 280, Draft). Signal kinds: branch (owner/repo:path on the default branch: names NU8's 0x42E13092 = ready, names only earlier branch IDs = not ready, names none = watch), code (a regex that means ready or not-ready), blocker (issue: open = not ready), fix (PR: merged = ready, open = in review), release (owner/repo@tag published = ready), context (shown, never decides), manual (a dated note with a link). `evidence` lists the pinned lines read by hand on 2026-12-11; `sapling` is a ZIP 219 note; `pq` is post-quantum address support (ZIP 273), read by hand and kept apart from NU8 compatibility. Source-checked, not real sends.",
  "rows": [
   {
    "id": "zebra",
@@ -64,6 +64,12 @@
     "text": "Zebra 8.0.0-rc.0 refuses to start on a network with an NU8 height if mining.miner_address has only a Sapling receiver, even before NU8 activates. Use an Orchard or transparent receiver.",
     "source": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebrad/src/commands/start.rs#L196",
     "checked": "2026-12-11"
+   },
+   "pq": {
+    "kind": "validates",
+    "text": "Validates and relays post-quantum transparent transactions (ZIP 273) from NU8. A node holds no keys, so it has no addresses of its own.",
+    "source": "https://github.com/ZcashFoundation/zebra/blob/v8.0.0-rc.1/zebra-chain/src/transparent/pq.rs",
+    "checked": "2026-12-12"
    }
   },
   {
@@ -112,7 +118,13 @@
      "url": "https://github.com/zakura-core/zakura/blob/v1.9.3/CHANGELOG.md#L20",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "validates",
+    "text": "Validates post-quantum transparent transactions (ZIP 273) from NU8. A node holds no keys, so it has no addresses of its own.",
+    "source": "https://github.com/zakura-core/zakura/blob/2993e029dadc9b9438304f3d020191cda77d6f71/crates/zakura-chain/src/transparent/pq.rs",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "librustzcash",
@@ -153,6 +165,12 @@
     "text": "zcash_primitives' transaction builder returns SaplingPoolDeposit for a transaction that would add value to the Sapling pool from NU8 activation.",
     "source": "https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/zcash_primitives/src/transaction/builder.rs#L156",
     "checked": "2026-12-11"
+   },
+   "pq": {
+    "kind": "testing",
+    "text": "zcash_transparent 0.13.0-pre.1 (a pre-release) can build post-quantum (Bonsai) inputs and outputs. Wallets that build on it can add post-quantum addresses once it is released.",
+    "source": "https://github.com/zcash/librustzcash/blob/22b49029a5117d76db600f53f3b188870710bc25/zcash_transparent/src/builder/pq.rs",
+    "checked": "2026-12-12"
    }
   },
   {
@@ -253,7 +271,7 @@
    "id": "zallet",
    "name": "Zallet (zcashd wallet replacement)",
    "category": "Wallet",
-   "note": "Open PR #1007 builds Zallet against the NU8 librustzcash pre-releases and Zebra for the NU8 Testnet (issue #1006). main still locks zcash_protocol 0.11.0. Its z_getaddressforaccount default Unified Address includes a Sapling receiver.",
+   "note": "PR #1007 (merged 11 Dec) builds Zallet against the NU8 librustzcash pre-releases and Zebra for the NU8 Testnet (issue #1006). main now locks zcash_protocol 0.12.0-pre.1, the first version with NU8 (0.11.0 stays in the lock for a dependency). Its z_getaddressforaccount default Unified Address includes a Sapling receiver.",
    "signals": [
     {
      "kind": "fix",
@@ -283,6 +301,12 @@
     "text": "z_getaddressforaccount with no receiver types returns a Unified Address with Orchard, Sapling and P2PKH receivers. ZIP 219 says wallets SHOULD NOT create new Unified Addresses with a Sapling receiver.",
     "source": "https://github.com/zcash/wallet/blob/7a6ac77f163caa76a58121769fb6ceadb208085d/zallet-core/src/components/json_rpc/methods/get_address_for_account.rs#L149",
     "checked": "2026-12-11"
+   },
+   "pq": {
+    "kind": "not-yet",
+    "text": "No post-quantum address generation yet. It only reports a post-quantum receiver error that comes from the library.",
+    "source": "https://github.com/zcash/zallet/blob/15010f98db870fd949dbec0337362c2f7baa9c4c/zallet-core/src/components/json_rpc/methods/get_address_for_account.rs#L253",
+    "checked": "2026-12-12"
    }
   },
   {
@@ -363,13 +387,19 @@
      "url": "https://github.com/zingolabs/zingolib/blob/2cf4cb347703390f42bce1e4da31c64cefa0a395/Cargo.lock#L11010",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
+    "source": "https://github.com/zingolabs/zingolib/tree/fe4d49e6cca4b6785d75b442e9ea3160da0d67b5",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "zkool",
    "name": "Zkool",
    "category": "Wallet",
-   "note": "Open PR #1730 enables NU8 (0x42e13092), the ZIP 219 wallet rule and v7 sync guards. main pins a librustzcash fork revision with zcash_protocol 0.11.0 and no NU8.",
+   "note": "main now locks zcash_protocol 0.12.0-pre.1 (from a librustzcash fork), the first version with NU8, and pre-release 6.40.0-rc.1 (12 Dec) adds post-quantum addresses. PR #1730 (NU8's branch ID, the ZIP 219 wallet rule and v7 sync guards) is still open.",
    "signals": [
     {
      "kind": "fix",
@@ -389,7 +419,13 @@
      "url": "https://github.com/hhanh00/zkool2/blob/56cadefc801fa155e2434b246de5629d951b349e/Cargo.lock#L14912",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "testing",
+    "text": "Pre-release 6.40.0-rc.1 (12 December) pays post-quantum addresses, spends post-quantum coins, shows them and finds payments to them. No stable release has it yet.",
+    "source": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.0-rc.1",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "cake",
@@ -401,7 +437,13 @@
      "kind": "fix",
      "ref": "cake-tech/cake_wallet#3990"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
+    "source": "https://github.com/cake-tech/cake_wallet/tree/acadea4487224c37c8b27249dd09e259dd034d9d",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "nozy",
@@ -425,7 +467,13 @@
      "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/88798b53d267a77c8c2d438d26eb445bd4fa5b84/src/nu8.rs#L18",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "The wallet has no post-quantum addresses yet. A separate Testnet helper, nozy-bonsai, derives them and warns you to use a throwaway seed.",
+    "source": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/88798b53d267a77c8c2d438d26eb445bd4fa5b84/nozy-bonsai/README.md",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "vizor",
@@ -462,6 +510,12 @@
     "text": "Vizor refuses to pay into Sapling after NU8 and shows the user a message (saplingDepositAfterNu8).",
     "source": "https://github.com/chainapsis/vizor-wallet/blob/c9a079eea560bdb92677aeb34646712f59a066ef/lib/src/core/zcash/network_upgrade_hold.dart#L46",
     "checked": "2026-12-11"
+   },
+   "pq": {
+    "kind": "not-yet",
+    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
+    "source": "https://github.com/chainapsis/vizor-wallet/tree/c9a079eea560bdb92677aeb34646712f59a066ef",
+    "checked": "2026-12-12"
    }
   },
   {
@@ -481,7 +535,13 @@
      "url": "https://github.com/rotkonetworks/zafu/blob/bea5c1d52616e0f99d3b6ebc9afa944a88744d76/apps/extension/src/workers/branch-ids.ts#L16",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
+    "source": "https://github.com/rotkonetworks/zafu/tree/19f9a3da8b31bd6b3db3e0c7410e2254234690f6",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "unstoppable",
@@ -717,7 +777,7 @@
    "id": "ledger-live",
    "name": "Ledger Live (ZEC)",
    "category": "Wallet",
-   "note": "Open PR #26399 adds the NU8 activation height and v7 UTXO support. Its building blocks merged on 10 Dec: device-sdk-ts #2314 (signer-zcash accepts an NU8 height) and ledger-zcash-utils #82 (scans v7 transactions). The on-device Zcash app is a separate row.",
+   "note": "PR #26399 (merged 11 Dec) adds the NU8 activation height and v7 UTXO support. Its building blocks merged on 10 Dec: device-sdk-ts #2314 (signer-zcash accepts an NU8 height) and ledger-zcash-utils #82 (scans v7 transactions). The on-device Zcash app is a separate row.",
    "signals": [
     {
      "kind": "fix",
@@ -728,7 +788,13 @@
      "ref": "LedgerHQ/device-sdk-ts#2314",
      "label": "signer-zcash: accept an NU8 activation height"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
+    "source": "https://github.com/LedgerHQ/ledger-live/tree/371159ef0ddce0c1f0a847b57af362aa65e159b2",
+    "checked": "2026-12-12"
+   }
   },
   {
    "id": "keepkey",

@@ -191,7 +191,8 @@ class Evaluate(unittest.TestCase):
                 {"id": "d", "name": "Broken D", "category": "Wallet", "note": "n", "signals": [{"kind": "blocker", "ref": "o/d#9"}]},
                 {"id": "e", "name": "Manual E", "category": "Wallet", "note": "n", "signals": [
                     {"kind": "manual", "label": "Branch ID from the node", "url": "https://example.org/x", "checked": "2026-12-11"}],
-                 "sapling": {"kind": "refuses", "text": "t", "source": "https://example.org/s", "checked": "2026-12-11"}},
+                 "sapling": {"kind": "refuses", "text": "t", "source": "https://example.org/s", "checked": "2026-12-11"},
+                 "pq": {"kind": "not-yet", "text": "t", "source": "https://example.org/p", "checked": "2026-12-12"}},
                 {"id": "f", "name": "Service F", "category": "Bridge", "note": "n", "signals": [
                     {"kind": "branch", "ref": "gitlab.com/o/f:src/signer.go"}]},
             ],
@@ -229,6 +230,8 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(rows["f"]["signals"][0]["url"], "https://gitlab.com/o/f/-/blob/HEAD/src/signer.go")
         self.assertEqual(rows["e"]["sapling"]["kind"], "refuses")
         self.assertNotIn("sapling", rows["a"])
+        self.assertEqual(rows["e"]["pq"]["kind"], "not-yet")
+        self.assertNotIn("pq", rows["a"])
         self.assertEqual(out["chain"]["tip"], 3_670_000)
         self.assertEqual(out["branch_id"], "0x42E13092")
         self.assertEqual(out["checked_at"], "2026-12-11T06:00:00Z")
@@ -252,6 +255,17 @@ class Blocks(unittest.TestCase):
         self.assertIn("https", " ".join(check.sapling_problems({**ok, "source": "http://x.org"})))
         self.assertIn("checked", " ".join(check.sapling_problems({**ok, "checked": "11 Dec"})))
         self.assertIn("unknown key", " ".join(check.sapling_problems({**ok, "verdict": "x"})))
+
+    def test_pq_problems(self):
+        ok = {"kind": "testing", "text": "t", "source": "https://github.com/o/w/releases/tag/v1", "checked": "2026-12-12"}
+        self.assertEqual(check.pq_problems(ok), [])
+        for kind in check.PQ_KINDS:
+            self.assertEqual(check.pq_problems({**ok, "kind": kind}), [], kind)
+        self.assertIn("kind", " ".join(check.pq_problems({**ok, "kind": "ready"})))
+        self.assertIn("https", " ".join(check.pq_problems({**ok, "source": "http://x.org"})))
+        self.assertIn("checked", " ".join(check.pq_problems({**ok, "checked": "12 Dec"})))
+        self.assertIn("text", " ".join(check.pq_problems({**ok, "text": " "})))
+        self.assertIn("unknown key", " ".join(check.pq_problems({**ok, "status": "x"})))
 
     def test_evidence_problems(self):
         ok = [{"label": "l", "url": "https://github.com/o/r/blob/abc/f#L1", "checked": "2026-12-11"}]
@@ -292,6 +306,8 @@ class TargetsFile(unittest.TestCase):
             self.assertEqual(check.evidence_problems(r.get("evidence", [])), [], r["id"])
             if "sapling" in r:
                 self.assertEqual(check.sapling_problems(r["sapling"]), [], r["id"])
+            if "pq" in r:
+                self.assertEqual(check.pq_problems(r["pq"]), [], r["id"])
 
     def test_pinned_evidence_points_at_a_commit_or_tag(self):
         for r in self.targets["rows"]:
