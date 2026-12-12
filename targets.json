@@ -5,7 +5,7 @@
    "id": "zebra",
    "name": "Zebra node",
    "category": "Node",
-   "note": "Zebra 8.0.0-rc.0 (10 Dec) has NU8's branch ID 0x42E13092 and schedules NU8 on Testnet at block 4,726,000; it has no Mainnet NU8 height, so a later release must add one. It refuses to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
+   "note": "Zebra 8.0.0-rc.0 (10 Dec) and 8.0.0-rc.1 (11 Dec) have NU8's branch ID 0x42E13092 and schedule NU8 on Testnet at block 4,726,000; neither has a Mainnet NU8 height, so a later release must add one. rc.1 fixes the v7 authorizing data commitment that split rc.0 off public Testnet at block 4,727,361. Both refuse to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 and 8.0.0-rc.1 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
    "signals": [
     {
      "kind": "branch",
@@ -14,7 +14,7 @@
     },
     {
      "kind": "release",
-     "ref": "ZcashFoundation/zebra@v8.0.0-rc.0"
+     "ref": "ZcashFoundation/zebra@v8.0.0-rc.1"
     },
     {
      "kind": "context",
@@ -41,6 +41,11 @@
     {
      "label": "8.0.0-rc.0 halts after block 3,680,355",
      "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebrad/src/components/sync/end_of_support.rs#L29",
+     "checked": "2026-12-11"
+    },
+    {
+     "label": "8.0.0-rc.1 halts after block 3,680,355",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/9c29ee3c6b30c1cb30e30f935c3fed5dba001476/zebrad/src/components/sync/end_of_support.rs#L30",
      "checked": "2026-12-11"
     },
     {
