@@ -912,7 +912,7 @@
    "id": "maya",
    "name": "Maya Protocol (Bifrost ZEC signer)",
    "category": "Swap service",
-   "note": "Bifrost takes the branch ID from its node's upgrade schedule, but its Rust signer (chain/zec) checks it with BranchId::try_from from zcash_protocol =0.11.0-pre.1, which has no NU8. Once the node reports 0x42E13092, signing fails with \"unsupported consensus branch id\" (it fails closed: nothing wrong is broadcast).",
+   "note": "Read by hand on 13 Dec. Bifrost takes the branch ID from its node's upgrade schedule, and its Rust signer (chain/zec) checks it with BranchId::try_from. Since v1.135.5 (13 Dec) chain/zec pins zcash_protocol =0.12.0-pre.0, which maps 0x42E13092 to NU8, and a test builds and signs at the Testnet NU8 height 4,726,000. The same release stops Sapling outputs after NU8 (ZIP 219).",
    "signals": [
     {
      "kind": "code",
@@ -924,19 +924,24 @@
    ],
    "evidence": [
     {
-     "label": "Cargo.toml: zcash_protocol =0.11.0-pre.1",
-     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/chain/zec/Cargo.toml#L54",
-     "checked": "2026-12-11"
+     "label": "Cargo.toml: zcash_protocol =0.12.0-pre.0",
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/1c5ad521323ef2d22a6de0abc00338e8ee481c78/chain/zec/Cargo.toml#L54",
+     "checked": "2026-12-13"
     },
     {
      "label": "tx.rs: BranchId::try_from(ptx.branch_id)",
-     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/chain/zec/src/tx.rs#L535",
-     "checked": "2026-12-11"
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/1c5ad521323ef2d22a6de0abc00338e8ee481c78/chain/zec/src/tx.rs#L549",
+     "checked": "2026-12-13"
     },
     {
-     "label": "signer.go: branch ID from the node's schedule",
-     "url": "https://gitlab.com/mayachain/mayanode/-/blob/752ff8621cc13254d94e2abe70698c5b41e6fd8a/bifrost/pkg/chainclients/zcash/signer.go#L1810",
-     "checked": "2026-12-11"
+     "label": "tx.rs: test signs_under_nu8_branch_id (Testnet 4,726,000, 0x42E13092)",
+     "url": "https://gitlab.com/mayachain/mayanode/-/blob/1c5ad521323ef2d22a6de0abc00338e8ee481c78/chain/zec/src/tx.rs#L1231",
+     "checked": "2026-12-13"
+    },
+    {
+     "label": "v1.135.5: stop Sapling outputs after NU8 (ZIP 219)",
+     "url": "https://gitlab.com/mayachain/mayanode/-/commit/1c5ad521323ef2d22a6de0abc00338e8ee481c78",
+     "checked": "2026-12-13"
     }
    ]
   },
