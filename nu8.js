@@ -42,7 +42,7 @@ const NU8 = (() => {
   function haltItem(h, tip) {
     const l = left(h.height, tip);
     const status = l && l.blocks < 0 ? "passed" : "upcoming";
-    const lines = [`${h.release} stops on Mainnet after block ${fmt(h.height)} (${h.about}) and will not restart. Upgrade to a later release before then.`];
+    const lines = [`${h.release} ${h.release.includes(" and ") ? "stop" : "stops"} on Mainnet after block ${fmt(h.height)} (${h.about}) and will not restart. Upgrade to a later release before then.`];
     if (l && l.blocks >= 0) lines.push(`${fmt(l.blocks)} blocks to go from the last reading (about ${fmt(l.hours)} hours at 25 seconds a block).`);
     else if (l) lines.push(`The Mainnet tip (${fmt(tip)}) is past this height, so this release has stopped.`);
     else lines.push("The Mainnet tip could not be read in the last check.");
@@ -64,8 +64,8 @@ const NU8 = (() => {
     const tip = chain && chain.tip != null ? chain.tip : null;
     const mainnet = chain && chain.mainnet_height != null ? chain.mainnet_height : null;
     const items = [
-      { id: "nu8-testnet", title: "NU8 on Testnet", status: "scheduled",
-        lines: [`Block ${fmt(NU8_TESTNET_HEIGHT)} (targeted for about 11 December 2026), with branch ID ${NU8_BRANCH_ID}.`,
+      { id: "nu8-testnet", title: "NU8 on Testnet", status: "passed",
+        lines: [`Block ${fmt(NU8_TESTNET_HEIGHT)}, active since about 11 December 2026, with branch ID ${NU8_BRANCH_ID}.`,
           "Zebra 8.0.0-rc.1 and Zakura 1.9.2 and later follow it (8.0.0-rc.0 left the chain at block 4,727,361). This board does not read the Testnet tip."],
         links: [{ text: "ZIP 280", href: ZIP }] },
       mainnet == null

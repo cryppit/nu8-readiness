@@ -10,8 +10,8 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#04061a">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="nu8.css">
+<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="nu8.css?v=20261214">
 </head>
 <body data-page="home">
 <header class="top">
@@ -33,7 +33,7 @@
   <section class="panel strip" aria-label="Network and board status">
     <div class="strip-head">
       <span class="live"><i aria-hidden="true"></i><span id="live-text">Loading the latest check…</span></span>
-      <span class="facts-inline">Branch ID <b class="mono">0x42E13092</b> · Testnet <b class="mono">4,726,000</b> · Mainnet <b>not set</b> · Mainnet tip <b class="mono" id="tip">…</b></span>
+      <span class="facts-inline">Branch ID <b class="mono">0x42E13092</b> · Testnet <b class="mono">4,726,000</b> · Mainnet <b class="mono">3,685,000</b> · Mainnet tip <b class="mono" id="tip">…</b></span>
     </div>
     <div class="bar" id="bar" role="img" aria-label="Board status breakdown"></div>
     <div class="tally" id="tally"></div>
@@ -45,7 +45,7 @@
   <ol class="cards" id="deadlines"></ol>
 
   <h2 id="board">The board</h2>
-  <p class="sub">Two levels, read separately. <b>NU8 compatible</b> means the project's current source names NU8's branch ID, or an NU8 change is merged or released, so it can keep building transactions after NU8. <b>PQ addresses</b> means it also handles the new post-quantum transparent addresses (ZIP 273). Most projects only need the first before activation: a wallet without post-quantum addresses still works. With no Mainnet height yet, every project still needs a release that carries it.</p>
+  <p class="sub">Two levels, read separately. <b>NU8 compatible</b> means the project's current source names NU8's branch ID, or an NU8 change is merged or released, so it can keep building transactions after NU8. <b>PQ addresses</b> means it also handles the new post-quantum transparent addresses (ZIP 273). Most projects only need the first before activation: a wallet without post-quantum addresses still works. On Mainnet, every project also needs a release that carries the Mainnet height, 3,685,000.</p>
   <div class="controls">
     <input type="search" id="q" placeholder="Search a wallet, signer or node" aria-label="Search the board" autocomplete="off">
     <div class="chips" role="group" aria-label="Filter by status" id="filters"></div>
@@ -97,7 +97,7 @@
     <p>NU8 and its ZIPs are drafts; heights, IDs and rules can change. First version, 11 December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
   </footer>
 </main>
-<script src="nu8.js"></script>
-<script src="app.js"></script>
+<script src="nu8.js?v=20261214"></script>
+<script src="app.js?v=20261214"></script>
 </body>
 </html>
