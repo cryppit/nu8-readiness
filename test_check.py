@@ -24,7 +24,7 @@ class Constants(unittest.TestCase):
         # ZIP 280 (zcash/zips@ee38822): CONSENSUS_BRANCH_ID 0X42E13092, Testnet 4726000, Mainnet to be determined.
         self.assertEqual(check.NU8_BRANCH_ID, "0x42E13092")
         self.assertEqual(check.NU8_TESTNET_HEIGHT, 4_726_000)
-        self.assertIsNone(check.NU8_MAINNET_HEIGHT)
+        self.assertEqual(check.NU8_MAINNET_HEIGHT, 3_685_000)
         self.assertEqual(check.NU7_BRANCH_ID, "0x77190AD9")
 
 
@@ -165,12 +165,12 @@ class RowStatus(unittest.TestCase):
 
 
 class ChainState(unittest.TestCase):
-    def test_no_mainnet_height_yet(self):
+    def test_mainnet_height_is_scheduled(self):
         c = check.chain_state(3_670_000)
         self.assertEqual(c["tip"], 3_670_000)
-        self.assertIsNone(c["mainnet_height"])
+        self.assertEqual(c["mainnet_height"], 3_685_000)
         self.assertEqual(c["testnet_height"], 4_726_000)
-        self.assertFalse(c["scheduled"])
+        self.assertTrue(c["scheduled"])
 
     def test_a_stale_explorer_reading_is_no_reading(self):
         self.assertIsNone(check.chain_state(3_543_404)["tip"])

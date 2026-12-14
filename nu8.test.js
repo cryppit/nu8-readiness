@@ -49,4 +49,6 @@ test("a scheduled Mainnet height is shown once set", () => {
   const d = NU8.deadlines({ tip: 3700000, mainnet_height: 3800000 });
   assert.equal(d[1].status, "upcoming");
   assert.match(d[1].lines[0], /3,800,000/);
+  assert.match(d[1].lines[1], /^100,000 blocks to go .*about 694 hours/);
+  assert.equal(NU8.deadlines({ tip: 3800000, mainnet_height: 3800000 })[1].status, "passed");
 });

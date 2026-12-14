@@ -5,7 +5,7 @@
    "id": "zebra",
    "name": "Zebra node",
    "category": "Node",
-   "note": "Zebra 8.0.0-rc.0 (10 Dec) and 8.0.0-rc.1 (11 Dec) have NU8's branch ID 0x42E13092 and schedule NU8 on Testnet at block 4,726,000; neither has a Mainnet NU8 height, so a later release must add one. rc.1 fixes the v7 authorizing data commitment that split rc.0 off public Testnet at block 4,727,361. Both refuse to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 and 8.0.0-rc.1 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
+   "note": "Zebra 8.0.0-rc.0 (10 Dec) and 8.0.0-rc.1 (11 Dec) have NU8's branch ID 0x42E13092 and schedule NU8 on Testnet at block 4,726,000; neither has the Mainnet NU8 height (3,685,000), so Mainnet nodes need a later release; the release PR for 8.0.0 (#12856) and the Mainnet-height PR (#12860, draft) are open. rc.1 fixes the v7 authorizing data commitment that split rc.0 off public Testnet at block 4,727,361. Both refuse to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 and 8.0.0-rc.1 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
    "signals": [
     {
      "kind": "branch",
@@ -95,7 +95,7 @@
    "id": "zakura",
    "name": "Zakura node",
    "category": "Node",
-   "note": "Zakura 1.9.2 and 1.9.3 (both 10 Dec) carry NU8's branch ID and Testnet height 4,726,000; 1.9.1 does not. 1.9.3 changes the authorization commitment of v7 transactions that spend transparent inputs, and its changelog says nodes on the previous rule compute a different block authorization root for blocks with those spends. No Mainnet NU8 height.",
+   "note": "Zakura 1.9.2 and 1.9.3 (both 10 Dec) carry NU8's branch ID and Testnet height 4,726,000; 1.9.1 does not. 1.9.3 changes the authorization commitment of v7 transactions that spend transparent inputs, and its changelog says nodes on the previous rule compute a different block authorization root for blocks with those spends. 1.10.0 (14 Dec) activates NU8 on Mainnet at 3,685,000 and is supported until block 3,728,739 (about 28 Dec).",
    "signals": [
     {
      "kind": "branch",
@@ -104,7 +104,7 @@
     },
     {
      "kind": "release",
-     "ref": "zakura-core/zakura@v1.9.3"
+     "ref": "zakura-core/zakura@v1.10.0"
     }
    ],
    "evidence": [
@@ -117,6 +117,11 @@
      "label": "1.9.3 changelog: v7 authorization commitment change",
      "url": "https://github.com/zakura-core/zakura/blob/v1.9.3/CHANGELOG.md#L20",
      "checked": "2026-12-11"
+    },
+    {
+     "label": "1.10.0 release: NU8 on Mainnet at 3,685,000",
+     "url": "https://github.com/zakura-core/zakura/releases/tag/v1.10.0",
+     "checked": "2026-12-14"
     }
    ],
    "pq": {
@@ -130,7 +135,7 @@
    "id": "librustzcash",
    "name": "librustzcash (zcash_protocol)",
    "category": "Signing library",
-   "note": "zcash_protocol on main has NetworkUpgrade::Nu8 and BranchId::Nu8 = 0x42E13092, with Testnet NU8 at 4,726,000 and no Mainnet height. Published as pre-releases only: zcash_protocol 0.12.0-pre.0 and 0.12.0-pre.1 (10 Dec). zcash_primitives' builder refuses Sapling deposits from NU8 (ZIP 219). Wallets built on 0.11 or earlier don't know NU8's branch ID.",
+   "note": "zcash_protocol on main has NetworkUpgrade::Nu8 and BranchId::Nu8 = 0x42E13092, with Testnet NU8 at 4,726,000 and, since 14 Dec (e9a72141), Mainnet NU8 at 3,685,000. Published as pre-releases only: zcash_protocol 0.12.0-pre.0 and 0.12.0-pre.1 (10 Dec). zcash_primitives' builder refuses Sapling deposits from NU8 (ZIP 219). Wallets built on 0.11 or earlier don't know NU8's branch ID.",
    "signals": [
     {
      "kind": "branch",

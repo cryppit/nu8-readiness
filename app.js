@@ -5,7 +5,7 @@ const LABEL = { ready: "NU8 compatible", "in-review": "In review", "not-ready": 
 const CSS = { ready: "fixed", "in-review": "in-review", "not-ready": "broken", watch: "watch", unknown: "unknown" };
 const GLYPH = { ready: "✓", "in-review": "◐", "not-ready": "✗", watch: "!", unknown: "?" };
 const MEANS = {
-  ready: "The current source names NU8's branch ID 0x42E13092, or an NU8 change is merged or released, so it can build transactions for NU8. This says nothing about post-quantum addresses, which have their own column. A release with the Mainnet height is still to come.",
+  ready: "The current source names NU8's branch ID 0x42E13092, or an NU8 change is merged or released, so it can build transactions for NU8. This says nothing about post-quantum addresses, which have their own column. On Mainnet it also needs a release that carries the Mainnet height, 3,685,000.",
   "in-review": "An NU8 change is open and not merged yet.",
   "not-ready": "The source names only earlier branch IDs, or an open issue shows the problem, and no fix is open.",
   watch: "No branch ID in the source either way: it comes from a node or the caller, or only a dated note exists.",

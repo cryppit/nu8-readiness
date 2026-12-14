@@ -22,7 +22,7 @@ from typing import Any, Callable
 # zebra-chain/src/parameters/network_upgrade.rs and constants.rs.
 NU8_BRANCH_ID = "0x42E13092"
 NU8_TESTNET_HEIGHT = 4_726_000
-NU8_MAINNET_HEIGHT: int | None = None  # not set by ZIP 280 yet
+NU8_MAINNET_HEIGHT: int | None = 3_685_000  # ZIP 280 L106, set by zcash/zips#1569 (merged 13 Dec 2026)
 NU7_BRANCH_ID = "0x77190AD9"
 NU7_MAINNET_HEIGHT = 3_543_405
 # Branch IDs from before NU8. A source that names one of these and not NU8's is still on an earlier upgrade.
@@ -118,8 +118,8 @@ def row_status(signals: list[dict]) -> str:
     """The row's verdict from its evidence.
 
     ready: the default branch names NU8's branch ID, a code pattern that `means` ready is found, an NU8 fix is merged,
-      an NU8 release is published, or every blocking issue was closed as done. Ready means the source knows NU8; ZIP 280
-      has no Mainnet height yet, so every project still needs a release that carries it.
+      an NU8 release is published, or every blocking issue was closed as done. Ready means the source knows NU8; a
+      Mainnet release must also carry ZIP 280's Mainnet height, 3,685,000.
     in-review: an NU8 fix is open.
     not-ready: a blocking issue is open, the source names only earlier branch IDs, or a code pattern that `means`
       not-ready is found (or one that `means` ready is missing), and no fix is open.
@@ -189,7 +189,7 @@ def evidence_problems(items: list) -> list[str]:
 
 
 def chain_state(tip: int | None) -> dict:
-    """NU8 has a Testnet height (4,726,000) and no Mainnet height. The tip is Mainnet's, for the node deadlines; a
+    """NU8 has a Testnet height (4,726,000) and a Mainnet height (3,685,000). The tip is Mainnet's, for the node deadlines; a
     reading below NU7's activation is a stale explorer snapshot and counts as no reading."""
     return {"tip": tip if tip is not None and tip >= NU7_MAINNET_HEIGHT else None, "mainnet_height": NU8_MAINNET_HEIGHT,
             "testnet_height": NU8_TESTNET_HEIGHT, "scheduled": NU8_MAINNET_HEIGHT is not None}

@@ -3,7 +3,7 @@
 "use strict";
 
 const NU8 = (() => {
-  // ZIP 280 (Draft) at zcash/zips@ee38822: CONSENSUS_BRANCH_ID 0x42E13092, Testnet 4,726,000, Mainnet "To be determined".
+  // ZIP 280 (Draft) at zcash/zips@a8afa34: CONSENSUS_BRANCH_ID 0x42E13092, Testnet 4,726,000, Mainnet 3,685,000 (zips#1569).
   const NU8_BRANCH_ID = "0x42E13092";
   const NU8_TESTNET_HEIGHT = 4_726_000;
   const NU7_MAINNET_HEIGHT = 3_543_405;
@@ -50,6 +50,15 @@ const NU8 = (() => {
       links: [{ text: "End-of-support constant", href: `${ZEBRA}/${h.tag}/zebrad/src/components/sync/end_of_support.rs#L${h.line}` }] };
   }
 
+  function mainnetItem(mainnet, tip) {
+    const l = left(mainnet, tip);
+    const lines = [`Block ${fmt(mainnet)}, set in ZIP 280 on 13 December 2026. Every node, wallet and signer needs a release that carries this height before then.`];
+    if (l && l.blocks > 0) lines.push(`${fmt(l.blocks)} blocks to go from the last reading (about ${fmt(l.hours)} hours at 25 seconds a block).`);
+    else if (l) lines.push(`The Mainnet tip (${fmt(tip)}) has reached this height, so NU8 is active on Mainnet.`);
+    return { id: "nu8-mainnet", title: "NU8 on Mainnet", status: l && l.blocks <= 0 ? "passed" : "upcoming", lines,
+      links: [{ text: "ZIP 280", href: ZIP }, { text: "zcash/zips #1569", href: "https://github.com/zcash/zips/pull/1569" }] };
+  }
+
   // The dates that matter, in order. `chain` is status.json's chain block (tip may be null).
   function deadlines(chain) {
     const tip = chain && chain.tip != null ? chain.tip : null;
@@ -64,8 +73,7 @@ const NU8 = (() => {
           lines: ["No Mainnet height yet: ZIP 280 says \"To be determined\" and lists it as an open issue.",
             "Until a height is set, no released wallet or node can be fully ready: each needs a release that carries the height."],
           links: [{ text: "ZIP 280", href: ZIP }, { text: "zcash/zips #1546", href: "https://github.com/zcash/zips/issues/1546" }] }
-        : { id: "nu8-mainnet", title: "NU8 on Mainnet", status: tip != null && tip >= mainnet ? "passed" : "upcoming",
-          lines: [`Block ${fmt(mainnet)}.`], links: [{ text: "ZIP 280", href: ZIP }] },
+        : mainnetItem(mainnet, tip),
       ...HALTS.map((h) => haltItem(h, tip)),
     ];
     return items;

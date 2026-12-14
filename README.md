@@ -13,7 +13,7 @@ tested by sending ZEC on Testnet or Mainnet.
 | Deployment ZIP | ZIP 280, **Status: Draft** (created 4 Dec 2026) | [zcash/zips@ee38822 zip-0280.md](https://github.com/zcash/zips/blob/ee38822ddd854c83d1d5a57a6ffa57a3907d5bf3/zips/zip-0280.md) |
 | Consensus branch ID | `0x42E13092` (NU7's is `0x77190AD9`) | ZIP 280 L100; [librustzcash consensus.rs L850](https://github.com/zcash/librustzcash/blob/df0f125e68356f62cb42d9fba4a8c30246b4b391/components/zcash_protocol/src/consensus.rs#L850); [Zebra 8.0.0-rc.0 network_upgrade.rs L251](https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebra-chain/src/parameters/network_upgrade.rs#L251) |
 | Testnet height | 4,726,000 | ZIP 280 L103; Zebra constants.rs L78; librustzcash consensus.rs L412 |
-| Mainnet height | **To be determined** (ZIP 280 open issue) | ZIP 280 L104 |
+| Mainnet height | 3,685,000 (set 13 Dec by zcash/zips#1569; about 03:15 UTC on 17 Dec) | [ZIP 280 L106](https://github.com/zcash/zips/blob/a8afa34a097f104e7c094c1ec1c5f270b02ee8ab/zips/zip-0280.md#L106); [librustzcash consensus.rs L377](https://github.com/zcash/librustzcash/blob/e9a72141/components/zcash_protocol/src/consensus.rs#L377) |
 | Min. protocol version | 170200 Testnet, 170210 Mainnet | ZIP 280 |
 | Transaction formats | v7 added (ZIP 248, version group ID `0x8787A320`); v5 and v6 stay valid | ZIP 280, ZIP 248 L52 |
 | Contents | ZIP 219 (Sapling closed to new value), 233, 248, 273 + 274 (Bonsai post-quantum transparent), 1018, 2002; wallets: ZIP 316 (updated), 333 | ZIP 280 |
@@ -42,7 +42,7 @@ and Maya), `code` (a regex that `means` ready or not-ready), `blocker` (issue),
 Every row also has `evidence`: the file lines, tags and issues read by hand on 11 Dec, pinned to a commit or tag.
 Rows may have a `sapling` block (ZIP 219), shown in the page's "Sapling closes to new deposits" section.
 
-"Ready" is source-level. With no Mainnet height, no project can ship a fully NU8-ready Mainnet release yet.
+"Ready" is source-level. A Mainnet release also has to carry the Mainnet height, 3,685,000.
 
 ## Run it
 
@@ -59,8 +59,8 @@ The page warns when `data/status.json` is more than 8 hours old.
 
 ## Caveats
 
-- NU8 and every ZIP it deploys are **drafts**. The branch ID, Testnet height, rules and contents can still change, and
-  the Mainnet height is not set. Zodl reportedly plans Mainnet for "next week, date to be determined"; that statement was not checked here.
+- NU8 and every ZIP it deploys are **drafts**. The branch ID, heights, rules and contents can still change. The
+  Mainnet height (3,685,000) was set in ZIP 280 on 13 Dec 2026.
 - Testnet NU8 activation itself wasn't observed; the board doesn't read the Testnet tip.
 - Zebra's own halts: 7.3.0 stops after Mainnet block 3,676,768 (about 14 Dec), 8.0.0-rc.0 after 3,680,355 (about
   15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec). Source: `end_of_support.rs` at each tag.
