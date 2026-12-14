@@ -976,7 +976,7 @@
    "id": "noir",
    "name": "Noir Wallet",
    "category": "Wallet",
-   "note": "The extension pins its Zcash engine (NoirWallet/zcash-wallet-wasm) at 0d2afe5, which vendors librustzcash with zcash_protocol 0.11.0: its BranchId table ends at NU7. The engine's main branch (6 Dec) is the same.",
+   "note": "Release 2.2.0 (13 Dec, GitHub release; the Chrome Web Store version was not checked) pins its Zcash engine (NoirWallet/zcash-wallet-wasm) at 83167fc, whose vendored zcash_protocol has the NU8 branch ID. The engine added sending across NU8 activation on 10 Dec. Release 2.1.4 and older pinned 0d2afe5, which ends at NU7.",
    "signals": [
     {
      "kind": "branch",
@@ -984,14 +984,25 @@
      "label": "Vendored zcash_protocol branch IDs"
     }
    ],
+   "pq": {
+    "kind": "supports",
+    "text": "Release 2.2.0 (13 Dec) adds post-quantum (Bonsai) transfers and moving funds into them. On Mainnet they wait for NU8 activation and a flag Noir sets per install channel.",
+    "source": "https://github.com/NoirWallet/noir-wallet/releases/tag/v2.2.0",
+    "checked": "2026-12-14"
+   },
    "evidence": [
     {
-     "label": "Extension pins engine source 0d2afe5",
-     "url": "https://github.com/NoirWallet/noir-wallet/blob/4d8234045ed8864f410e2179fbef464b3836ceaf/packages/extension/src/lib/wasm-pkg/wasm-integrity.json#L6",
-     "checked": "2026-12-11"
+     "label": "Release 2.2.0 pins engine source 83167fc",
+     "url": "https://github.com/NoirWallet/noir-wallet/blob/918318d7826a3ab55e35cc5876eca246499547b0/packages/extension/src/lib/wasm-pkg/wasm-integrity.json#L6",
+     "checked": "2026-12-14"
     },
     {
-     "label": "Engine at 0d2afe5: last branch ID NU7 0x7719_0ad9",
+     "label": "Engine at 83167fc: NetworkUpgrade::Nu8",
+     "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/83167fcbf89568e06a5ee88a5eb6fb157e2fc106/librustzcash/components/zcash_protocol/src/consensus.rs#L495-L496",
+     "checked": "2026-12-14"
+    },
+    {
+     "label": "Before 2.2.0: engine 0d2afe5, last branch ID NU7 0x7719_0ad9",
      "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/0d2afe527ff7bff0c9426fcfdf3b151f5872215d/librustzcash/components/zcash_protocol/src/consensus.rs#L909",
      "checked": "2026-12-11"
     }
