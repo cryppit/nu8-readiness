@@ -5,7 +5,7 @@
    "id": "zebra",
    "name": "Zebra node",
    "category": "Node",
-   "note": "Zebra 8.0.0-rc.0 (10 Dec) and 8.0.0-rc.1 (11 Dec) have NU8's branch ID 0x42E13092 and schedule NU8 on Testnet at block 4,726,000; neither has the Mainnet NU8 height (3,685,000), so Mainnet nodes need a later release; the release PR for 8.0.0 (#12856) and the Mainnet-height PR (#12860, draft) are open. rc.1 fixes the v7 authorizing data commitment that split rc.0 off public Testnet at block 4,727,361. Both refuse to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver). Every current Zebra stops on Mainnet on its own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 and 8.0.0-rc.1 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec).",
+   "note": "Zebra 8.0.0 (15 Dec) activates NU8 on Mainnet at block 3,685,000 and carries NU8's branch ID 0x42E13092; it runs on Mainnet until block 3,777,123 (about 12 January 2027). Older Zebra releases stop on Mainnet on their own: 7.3.0 after block 3,676,768 (about 14 Dec), 8.0.0-rc.0 and rc.1 after 3,680,355 (about 15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec), so every Zebra node needs 8.0.0 before NU8. Like the release candidates, it refuses to start if mining.miner_address is Sapling-only (or a Unified Address with no Orchard or transparent receiver).",
    "signals": [
     {
      "kind": "branch",
@@ -14,15 +14,25 @@
     },
     {
      "kind": "release",
-     "ref": "ZcashFoundation/zebra@v8.0.0-rc.1"
+     "ref": "ZcashFoundation/zebra@v8.0.0"
     },
     {
      "kind": "context",
-     "ref": "ZcashFoundation/zebra#12796",
-     "label": "Set the NU8 Mainnet activation height"
+     "ref": "ZcashFoundation/zebra#12860",
+     "label": "Activate Mainnet NU8 at block 3,685,000 (merged 15 Dec)"
     }
    ],
    "evidence": [
+    {
+     "label": "8.0.0: Mainnet NU8 at block 3,685,000",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/v8.0.0/zebra-chain/src/parameters/constants.rs#L112",
+     "checked": "2026-12-15"
+    },
+    {
+     "label": "8.0.0 halts after block 3,777,123",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/v8.0.0/zebrad/src/components/sync/end_of_support.rs#L29",
+     "checked": "2026-12-15"
+    },
     {
      "label": "NU8 branch ID 0x42e13092 (8.0.0-rc.0)",
      "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/zebra-chain/src/parameters/network_upgrade.rs#L251",
@@ -76,14 +86,24 @@
    "id": "zcashd-compat",
    "name": "Zebra zcashd-compat sidecar",
    "category": "Node",
-   "note": "The zcashd-compat sidecar that Zebra pins does not support NU8, so its zcashd stops following Testnet at block 4,726,000 (Zebra 8.0.0-rc.0 changelog). Open issue: pin a sidecar release that supports NU8.",
+   "note": "Zebra 8.0.0 (15 Dec) pins the zcashd-compat sidecar zebra-compat-v1.4.0, which follows NU8. Earlier sidecar builds can't follow Testnet past block 4,726,000 or Mainnet past 3,685,000. zcashd_source = \"embedded\" and the installer's split-binary mode download this build. Issue #12819 is still open.",
    "signals": [
     {
-     "kind": "blocker",
-     "ref": "ZcashFoundation/zebra#12819"
+     "kind": "release",
+     "ref": "ZcashFoundation/zcashd@zebra-compat-v1.4.0"
+    },
+    {
+     "kind": "context",
+     "ref": "ZcashFoundation/zebra#12819",
+     "label": "Pin a zcashd-compat sidecar release that supports NU8 (still open)"
     }
    ],
    "evidence": [
+    {
+     "label": "8.0.0 changelog: pins zebra-compat-v1.4.0, which follows NU8",
+     "url": "https://github.com/ZcashFoundation/zebra/blob/v8.0.0/CHANGELOG.md#L26",
+     "checked": "2026-12-15"
+    },
     {
      "label": "8.0.0-rc.0 changelog: the sidecar does not support NU8",
      "url": "https://github.com/ZcashFoundation/zebra/blob/d59b0ce16048a8d66e179c211e115e74127ea7c4/CHANGELOG.md#L12",

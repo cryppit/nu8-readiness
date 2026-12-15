@@ -63,7 +63,8 @@ The page warns when `data/status.json` is more than 8 hours old.
   Mainnet height (3,685,000) was set in ZIP 280 on 13 Dec 2026.
 - Testnet NU8 activation itself wasn't observed; the board doesn't read the Testnet tip.
 - Zebra's own halts: 7.3.0 stops after Mainnet block 3,676,768 (about 14 Dec), 8.0.0-rc.0 after 3,680,355 (about
-  15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec). Source: `end_of_support.rs` at each tag.
+  15 Dec, 19:00 UTC), 7.2.0 and 7.0.0 after 3,684,728 (about 17 Dec), 8.0.0 after 3,777,123 (about 12 Jan 2027).
+  Source: `end_of_support.rs` at each tag.
 - Rows that take the branch ID from a node or the caller (Brave, Gem, Trust Wallet Core, Trezor firmware, KeepKey's
   v5 path, THORChain) are Watch: they follow NU8 only if the node or app does, and v7 parsing wasn't checked.
 - A row's `code`/`branch` signal reads the default branch at check time; the pinned `evidence` is what was read on

@@ -29,6 +29,7 @@ const NU8 = (() => {
     { release: "Zebra 7.3.0", height: 3_676_768, about: "about 14 December", tag: "v7.3.0", line: 29 },
     { release: "Zebra 8.0.0-rc.0 and rc.1", height: 3_680_355, about: "about 15 December, 19:00 UTC", tag: "v8.0.0-rc.0", line: 29 },
     { release: "Zebra 7.2.0 and 7.0.0", height: 3_684_728, about: "about 17 December", tag: "v7.2.0", line: 30 },
+    { release: "Zebra 8.0.0", height: 3_777_123, about: "about 12 January 2027, 19:00 UTC", tag: "v8.0.0", line: 29 },
   ];
 
   function fmt(n) { return Number(n).toLocaleString("en-US"); }

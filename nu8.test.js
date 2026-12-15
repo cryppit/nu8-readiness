@@ -20,7 +20,7 @@ test("branch names, in every spelling", () => {
 
 test("Zebra halt heights are the ones in each release's source", () => {
   assert.deepEqual(NU8.HALTS.map((h) => [h.tag, h.height]), [
-    ["v7.3.0", 3676768], ["v8.0.0-rc.0", 3680355], ["v7.2.0", 3684728],
+    ["v7.3.0", 3676768], ["v8.0.0-rc.0", 3680355], ["v7.2.0", 3684728], ["v8.0.0", 3777123],
   ]);
 });
 
@@ -51,4 +51,14 @@ test("a scheduled Mainnet height is shown once set", () => {
   assert.match(d[1].lines[0], /3,800,000/);
   assert.match(d[1].lines[1], /^100,000 blocks to go .*about 694 hours/);
   assert.equal(NU8.deadlines({ tip: 3800000, mainnet_height: 3800000 })[1].status, "passed");
+});
+
+test("Zebra 8.0.0 halt is listed after NU8, linked to its tag", () => {
+  const d = NU8.deadlines({ tip: 3685100, mainnet_height: 3685000 });
+  const byId = Object.fromEntries(d.map((x) => [x.id, x]));
+  const h = byId["halt-v8.0.0"];
+  assert.ok(h, "no halt-v8.0.0 item");
+  assert.equal(h.status, "upcoming");
+  assert.match(h.lines[0], /^Zebra 8\.0\.0 stops on Mainnet after block 3,777,123 \(about 12 January 2027, 19:00 UTC\)/);
+  assert.match(h.links[0].href, /\/v8\.0\.0\/zebrad\/src\/components\/sync\/end_of_support\.rs#L29$/);
 });
