@@ -572,8 +572,15 @@
    "id": "unstoppable",
    "name": "Unstoppable Wallet (Android)",
    "category": "Wallet",
-   "note": "Uses the Zodl Android SDK 6.0.0, whose backend has no NU8 (see the Zodl Android row).",
+   "note": "Version 0.53.3 (16 Dec) supports NU8: its release notes say transactions are signed correctly from the activation height. It uses Horizontal Systems' own build of the Zodl Android SDK, 8.3.0-hs.3 (branch hs/nu8-on-8.3.0), whose librustzcash fork carries NU8's branch ID 0x42E13092 and the ZIP 280 heights. The upstream Zodl Android SDK still has no NU8 (see the Zodl Android row).",
    "signals": [
+    {
+     "kind": "code",
+     "ref": "horizontalsystems/unstoppable-wallet-android:gradle/libs.versions.toml",
+     "pattern": "zcashSdk = \"8\\.3\\.0-hs\\.([3-9]|[1-9][0-9])\"",
+     "means": "ready",
+     "label": "Horizontal Systems' NU8 build of the Zodl Android SDK (8.3.0-hs.3 or later)"
+    },
     {
      "kind": "code",
      "ref": "horizontalsystems/unstoppable-wallet-android:gradle/libs.versions.toml",
@@ -584,9 +591,24 @@
    ],
    "evidence": [
     {
-     "label": "zcashSdk = 6.0.0",
-     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/62e3eb8d96d9de5624bc744e023f8210c188a838/gradle/libs.versions.toml#L86",
-     "checked": "2026-12-11"
+     "label": "Release 0.53.3: NU8 support",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/releases/tag/0.53.3",
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "0.53.3: zcashSdk = 8.3.0-hs.3",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/blob/0.53.3/gradle/libs.versions.toml#L86",
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "SDK fork: NU8 activation heights",
+     "url": "https://github.com/horizontalsystems/zodl-android-wallet-sdk/commit/230bc09d0ef730d1cbcd12a11185d81e55c4ba0d",
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "librustzcash fork: branch ID 0x42E13092",
+     "url": "https://github.com/horizontalsystems/librustzcash/blob/193a8d49d33fd1a80b2fe88431f8dcfec16f934b/components/zcash_protocol/src/consensus.rs#L894",
+     "checked": "2026-12-16"
     }
    ]
   },
