@@ -572,21 +572,11 @@
    "id": "unstoppable",
    "name": "Unstoppable Wallet (Android)",
    "category": "Wallet",
-   "note": "Version 0.53.3 (16 Dec) supports NU8: its release notes say transactions are signed correctly from the activation height. It uses Horizontal Systems' own build of the Zodl Android SDK, 8.3.0-hs.3 (branch hs/nu8-on-8.3.0), whose librustzcash fork carries NU8's branch ID 0x42E13092 and the ZIP 280 heights. The upstream Zodl Android SDK still has no NU8 (see the Zodl Android row).",
+   "note": "Version 0.53.3 (16 Dec) supports NU8: its release notes say transactions are signed correctly from the activation height. It uses Horizontal Systems' own build of the Zodl Android SDK, 8.3.0-hs.3 (branch hs/nu8-on-8.3.0), whose librustzcash fork carries NU8's branch ID 0x42E13092 and the ZIP 280 heights. The release was built from master; the default branch (develop) still names SDK 6.0.0. The upstream Zodl Android SDK still has no NU8 (see the Zodl Android row).",
    "signals": [
     {
-     "kind": "code",
-     "ref": "horizontalsystems/unstoppable-wallet-android:gradle/libs.versions.toml",
-     "pattern": "zcashSdk = \"8\\.3\\.0-hs\\.([3-9]|[1-9][0-9])\"",
-     "means": "ready",
-     "label": "Horizontal Systems' NU8 build of the Zodl Android SDK (8.3.0-hs.3 or later)"
-    },
-    {
-     "kind": "code",
-     "ref": "horizontalsystems/unstoppable-wallet-android:gradle/libs.versions.toml",
-     "pattern": "zcashSdk = \"6\\.0\\.0\"",
-     "means": "not-ready",
-     "label": "Zodl Android SDK 6.0.0 (no NU8)"
+     "kind": "release",
+     "ref": "horizontalsystems/unstoppable-wallet-android@0.53.3"
     }
    ],
    "evidence": [
