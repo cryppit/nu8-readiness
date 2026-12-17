@@ -692,7 +692,7 @@
    "id": "konclave",
    "name": "Konclave (FROST group vault)",
    "category": "Wallet",
-   "note": "Its NU8 row (0x42e1_3092) is in the epoch table, but the release in use pins zcash_protocol 0.11.0 from crates.io, which has no NU8, so payments pause at NU8. Its v0.27.2 (PR #1323) moves to the librustzcash NU8 backport.",
+   "note": "v0.27.2 (17 Dec, PR #1323) takes zcash_protocol from the librustzcash NU8 backport (rev 39f34953), and its coordinator runs that build. The maintainer reports a vault payment mined after NU8, in block 3,686,170. Releases up to v0.27.1 pinned zcash_protocol 0.11.0 from crates.io, which has no NU8.",
    "signals": [
     {
      "kind": "code",
@@ -708,7 +708,17 @@
    ],
    "evidence": [
     {
-     "label": "Cargo.lock: zcash_protocol 0.11.0 from crates.io (no NU8)",
+     "label": "v0.27.2 Cargo.lock: zcash_protocol from the librustzcash NU8 backport (rev 39f34953)",
+     "url": "https://github.com/deegalabs/konclave/blob/3ec505e5ef784b3ea850c6f8a342121c08d486ef/Cargo.lock#L7251-L7253",
+     "checked": "2026-12-17"
+    },
+    {
+     "label": "Konclave vault payment mined after NU8 (block 3,686,170)",
+     "url": "https://blockchair.com/zcash/transaction/92be74ee80bfc1fc70e54b89827ad8327098f00a1866aed59d5007e6b82717d9",
+     "checked": "2026-12-17"
+    },
+    {
+     "label": "Before: v0.27.0 Cargo.lock, zcash_protocol 0.11.0 from crates.io (no NU8)",
      "url": "https://github.com/deegalabs/konclave/blob/f063376f3f1f6828eb3dbb51565452b172db53d5/Cargo.lock#L7262-L7263",
      "checked": "2026-12-17"
     },
