@@ -692,18 +692,30 @@
    "id": "konclave",
    "name": "Konclave (FROST group vault)",
    "category": "Wallet",
-   "note": "The epoch table ends at NU7: 0x7719_0ad9.",
+   "note": "Its NU8 row (0x42e1_3092) is in the epoch table, but the release in use pins zcash_protocol 0.11.0 from crates.io, which has no NU8, so payments pause at NU8. Its v0.27.2 (PR #1323) moves to the librustzcash NU8 backport.",
    "signals": [
     {
-     "kind": "branch",
-     "ref": "deegalabs/konclave:konclave-seal/src/epochs.rs"
+     "kind": "code",
+     "ref": "deegalabs/konclave:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"(0\\.(1[2-9]|[2-9][0-9])\\.|0\\.11\\.0\"\\nsource = \"git\\+https://github\\.com/zcash/librustzcash\\?rev=39f34953b88c54302d71ee3a1aae5140a28f3bdd)",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later, or the librustzcash NU8 backport (rev 39f34953), in the lock file"
+    },
+    {
+     "kind": "fix",
+     "ref": "deegalabs/konclave#1323"
     }
    ],
    "evidence": [
     {
-     "label": "NU7: u32 = 0x7719_0ad9",
-     "url": "https://github.com/deegalabs/konclave/blob/4b492e1c52d576e3b59e65cbd52007de42b017f1/konclave-seal/src/epochs.rs#L178",
-     "checked": "2026-12-11"
+     "label": "Cargo.lock: zcash_protocol 0.11.0 from crates.io (no NU8)",
+     "url": "https://github.com/deegalabs/konclave/blob/f063376f3f1f6828eb3dbb51565452b172db53d5/Cargo.lock#L7262-L7263",
+     "checked": "2026-12-17"
+    },
+    {
+     "label": "Reported by the Konclave maintainer",
+     "url": "https://github.com/cryppit/nu8-readiness/issues/1",
+     "checked": "2026-12-17"
     }
    ]
   },
