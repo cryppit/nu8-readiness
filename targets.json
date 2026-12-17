@@ -338,8 +338,12 @@
    "id": "zodl-ios",
    "name": "Zodl iOS (Swift SDK)",
    "category": "Wallet SDK",
-   "note": "The Swift SDK on main pins librustzcash at 9a3ffd33 (zcash_protocol 0.11.0, no NU8) and its constants stop at nu7ConsensusBranchID. No NU8 change found in the SDK repository.",
+   "note": "SDK 8.2.1 (16 Dec) pins the librustzcash NU8 backport (bfb6f9e6, with Mainnet height 3,685,000) and adds nu8ConsensusBranchID = 0x42e1_3092. The main branch still pins 9a3ffd33, which has no NU8; the release is what apps install.",
    "signals": [
+    {
+     "kind": "release",
+     "ref": "zodl-inc/zodl-swift-wallet-sdk@8.2.1"
+    },
     {
      "kind": "code",
      "ref": "zodl-inc/zodl-swift-wallet-sdk:Cargo.lock",
@@ -355,12 +359,22 @@
    ],
    "evidence": [
     {
-     "label": "zcash_protocol 0.11.0",
+     "label": "8.2.1 Cargo.lock: zcash_protocol from the NU8 backport (bfb6f9e6)",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/c6f8b21583aedc7b3235774c0cb1bfcb0fdff19b/Cargo.lock#L8799-L8801",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "8.2.1: nu8ConsensusBranchID = 0x42e1_3092",
+     "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/c6f8b21583aedc7b3235774c0cb1bfcb0fdff19b/Sources/ZODLSwiftWalletSDK/Constants/ZcashSDK.swift#L157",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: zcash_protocol 0.11.0",
      "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/0571cb4e435fcb107541a59f71688268134e8a75/Cargo.lock#L8804",
      "checked": "2026-12-11"
     },
     {
-     "label": "nu7ConsensusBranchID = 0x7719_0ad9",
+     "label": "Before: nu7ConsensusBranchID = 0x7719_0ad9",
      "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/0571cb4e435fcb107541a59f71688268134e8a75/Sources/ZODLSwiftWalletSDK/Constants/ZcashSDK.swift#L153",
      "checked": "2026-12-11"
     }
@@ -370,8 +384,15 @@
    "id": "zodl-android",
    "name": "Zodl Android (Android SDK)",
    "category": "Wallet SDK",
-   "note": "The Android SDK's Rust backend locks zcash_protocol 0.11.0, which has no NU8. No NU8 change found in the SDK repository.",
+   "note": "SDK v8.2.1 and the default branch pin the librustzcash NU8 backport (bfb6f9e6, with Mainnet height 3,685,000). v8.3.0, tagged before the backport, still pins 9a3ffd33 (no NU8); the backport is being merged into the 8.3 line.",
    "signals": [
+    {
+     "kind": "code",
+     "ref": "zodl-inc/zodl-android-wallet-sdk:backend-lib/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.11\\.0\"\\nsource = \"git\\+https://github\\.com/zcash/librustzcash\\?rev=(39f34953b88c54302d71ee3a1aae5140a28f3bdd|bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f)",
+     "means": "ready",
+     "label": "zcash_protocol from the librustzcash NU8 backport (rev 39f34953 or bfb6f9e6) in the lock file"
+    },
     {
      "kind": "code",
      "ref": "zodl-inc/zodl-android-wallet-sdk:backend-lib/Cargo.lock",
@@ -382,7 +403,12 @@
    ],
    "evidence": [
     {
-     "label": "zcash_protocol 0.11.0",
+     "label": "v8.2.1 Cargo.lock: zcash_protocol from the NU8 backport (bfb6f9e6)",
+     "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/8c9d8c5348ffa5b40ae091f6142e0428a8afd601/backend-lib/Cargo.lock#L8919-L8921",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: zcash_protocol 0.11.0",
      "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/21e6931313e5711a045e107c4610853b53e78ab7/backend-lib/Cargo.lock#L8927",
      "checked": "2026-12-11"
     }
@@ -606,8 +632,12 @@
    "id": "unstoppable-ios",
    "name": "Unstoppable Wallet (iOS)",
    "category": "Wallet",
-   "note": "Open issue #7483 (10 Dec): support NU8 so sending keeps working after activation. The app builds on a fork of the Zodl Swift SDK.",
+   "note": "Version 0.54 (17 Dec) adds NU8 support: it builds on its Zodl Swift SDK fork 8.2.0-hs.3, whose librustzcash fork carries NU8's branch ID and Mainnet height 3,685,000. GitHub marks it a pre-release, as it did 0.53.2. Issue #7483 is still open.",
    "signals": [
+    {
+     "kind": "release",
+     "ref": "horizontalsystems/unstoppable-wallet-ios@0.54"
+    },
     {
      "kind": "blocker",
      "ref": "horizontalsystems/unstoppable-wallet-ios#7483"
@@ -615,7 +645,17 @@
    ],
    "evidence": [
     {
-     "label": "Package.resolved: zodl-swift-wallet-sdk fork",
+     "label": "0.54 Package.resolved: zodl-swift-wallet-sdk fork 8.2.0-hs.3",
+     "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/9e9891264094c102394f5e1a4326771f9c517bd9/Wallet.xcworkspace/xcshareddata/swiftpm/Package.resolved#L718",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Its librustzcash fork: Nu8 at block 3,685,000",
+     "url": "https://github.com/horizontalsystems/librustzcash/blob/193a8d49d33fd1a80b2fe88431f8dcfec16f934b/components/zcash_protocol/src/consensus.rs#L568",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: Package.resolved: zodl-swift-wallet-sdk fork",
      "url": "https://github.com/horizontalsystems/unstoppable-wallet-ios/blob/1da5adb4d72308b873bbefe5ee33aeb8e04745de/Wallet.xcworkspace/xcshareddata/swiftpm/Package.resolved#L716",
      "checked": "2026-12-11"
     }
@@ -767,7 +807,7 @@
    "id": "keystone",
    "name": "Keystone 3 firmware",
    "category": "Hardware wallet",
-   "note": "Upstream master locks zcash_protocol 0.11.0, and the PCZT check turns an unknown branch ID into \"unsupported transaction format\", so NU8 PCZTs are refused. NU8 and Bonsai signing exists only in a Valar Group fork (valargroup/keystone3-firmware, e.g. #46 merged there, #45 open).",
+   "note": "NU8 and Bonsai signing were merged on master on 15 Dec (#2356, #2373, #2374), using a Valar Group librustzcash fork that knows NU8's branch ID. No firmware release has it yet: the latest, 4.0.2 (24 Nov), uses zcash_protocol 0.11.0 from crates.io, which rejects NU8 PCZTs as an unsupported format.",
    "signals": [
     {
      "kind": "code",
@@ -780,13 +820,23 @@
      "kind": "context",
      "ref": "valargroup/keystone3-firmware#45",
      "label": "Fork PR: sign Bonsai and NU8 payments"
+    },
+    {
+     "kind": "context",
+     "ref": "KeystoneHQ/keystone3-firmware#2356",
+     "label": "Merged on master: sign Bonsai payments over the Zcash QR flow"
     }
    ],
    "evidence": [
     {
-     "label": "zcash_protocol 0.11.0",
-     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/4237f81bccaf325daf3cb682d938aa76869ac14f/rust/Cargo.lock#L5894",
-     "checked": "2026-12-11"
+     "label": "master Cargo.lock: zcash_protocol from the Valar Group fork (knows NU8)",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/500d3aa01653f732d7f810d3198485096d95346e/rust/Cargo.lock#L6212",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "4.0.2 (latest release) Cargo.lock: zcash_protocol 0.11.0 from crates.io",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/5db5cf2eb2e48570a70d6c20269354e0b7265f2a/rust/Cargo.lock#L5894",
+     "checked": "2026-12-18"
     },
     {
      "label": "BranchId::try_from(...) → unsupported if unknown",
@@ -799,7 +849,7 @@
    "id": "ledger-app",
    "name": "Ledger Zcash app (LedgerHQ/app-zcash)",
    "category": "Hardware wallet",
-   "note": "The app parses the branch ID with zcash_protocol 0.11.0's BranchId::try_from, which rejects 0x42E13092. The NU8 change is open only in a fork (valargroup/app-zcash#14); Zodl's pczt-ledger has an open NU8 PR (#31).",
+   "note": "Main accepts NU8's branch ID since 10 Dec (\"feat(consensus): accept the NU8 consensus branch id\", version 3.12.0), using a fork of librustzcash. Ledger publishes app versions through Ledger Live, and its source doesn't show whether 3.12.0 is published yet.",
    "signals": [
     {
      "kind": "code",
@@ -821,12 +871,17 @@
    ],
    "evidence": [
     {
-     "label": "zcash_protocol 0.11.0",
+     "label": "Main: accept the NU8 consensus branch id (10 Dec)",
+     "url": "https://github.com/LedgerHQ/app-zcash/commit/ed95c00b",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: zcash_protocol 0.11.0",
      "url": "https://github.com/LedgerHQ/app-zcash/blob/6ea9f7eba2eb07f2ab0f8e9fec4296f10d543485/Cargo.lock#L3592",
      "checked": "2026-12-11"
     },
     {
-     "label": "BranchId::try_from(branch_id_raw)",
+     "label": "Before: BranchId::try_from(branch_id_raw)",
      "url": "https://github.com/LedgerHQ/app-zcash/blob/6ea9f7eba2eb07f2ab0f8e9fec4296f10d543485/src/parser/pczt/common.rs#L134",
      "checked": "2026-12-11"
     }
@@ -1174,8 +1229,12 @@
    "id": "zchat",
    "name": "ZChat (Android)",
    "category": "Wallet",
-   "note": "ZChat 2.13.0 (17 Nov) builds against its own SDK build 3.0.0-nu7-zchat.3, made \"on the stable NU7 crates\"; the build refuses any other SDK version. Stable crates have no NU8 (only zcash_protocol 0.12.0-pre does). The SDK build's source isn't public.",
+   "note": "ZChat 2.13.2 (16 Dec) is the required NU8 update: it builds against SDK 3.0.0-nu7-zchat.30, whose vendored zcash_protocol carries NU8's branch ID and Mainnet height 3,685,000. 2.13.1 and older can't send after NU8.",
    "signals": [
+    {
+     "kind": "release",
+     "ref": "decentrathai/zchat-android@v2.13.2"
+    },
     {
      "kind": "code",
      "ref": "decentrathai/zchat-android:gradle.properties",
@@ -1186,12 +1245,22 @@
    ],
    "evidence": [
     {
-     "label": "ZCASH_SDK_VERSION=3.0.0-nu7-zchat.3",
+     "label": "2.13.2: ZCASH_SDK_VERSION=3.0.0-nu7-zchat.30",
+     "url": "https://github.com/decentrathai/zchat-android/blob/04545c2db95c882e2401666bfdf95126fa80acec/gradle.properties#L229",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "SDK zchat.30: Nu8 at block 3,685,000 (vendored zcash_protocol)",
+     "url": "https://github.com/decentrathai/zcash-android-wallet-sdk-nu7/blob/c92b9728b3a9725305a54c017cba194aeda8c02f/backend-lib/vendor/zcash_protocol-0.11.0/src/consensus.rs#L568",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: ZCASH_SDK_VERSION=3.0.0-nu7-zchat.3",
      "url": "https://github.com/decentrathai/zchat-android/blob/479a084d38016b4a6f5bfb1ec3e437cd8b52eeca/gradle.properties#L223",
      "checked": "2026-12-11"
     },
     {
-     "label": "\"our own build of the official MIT SDK on the stable NU7 crates\"",
+     "label": "Before: \"our own build of the official MIT SDK on the stable NU7 crates\"",
      "url": "https://github.com/decentrathai/zchat-android/blob/479a084d38016b4a6f5bfb1ec3e437cd8b52eeca/settings.gradle.kts#L90",
      "checked": "2026-12-11"
     }
