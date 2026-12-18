@@ -713,7 +713,7 @@
    "id": "shapeshift",
    "name": "ShapeShift",
    "category": "Wallet",
-   "note": "hdwallet-core hard-codes ZCASH_CONSENSUS_BRANCH_ID = 0x77190ad9 (NU7). Every send signed with it is invalid after NU8.",
+   "note": "The NU8 fix (#12988) was merged on develop on 18 Dec, about ten hours after it was reported: hdwallet-core now signs with 0x42e13092 from height 3,685,000, and the Ledger patch knows NU8. Their production branch (main) doesn't have it yet; until it ships, the live app still signs with NU7's 0x77190ad9.",
    "signals": [
     {
      "kind": "branch",
@@ -722,7 +722,12 @@
    ],
    "evidence": [
     {
-     "label": "ZCASH_CONSENSUS_BRANCH_ID = 0x77190ad9",
+     "label": "ZCASH_CONSENSUS_BRANCH_ID = 0x42e13092 (develop)",
+     "url": "https://github.com/shapeshift/web/blob/e1b7bf803c13bcde96d50be6d145cb112a4a20f9/packages/hdwallet-core/src/bitcoin.ts#L36-L37",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: 0x77190ad9 (NU7)",
      "url": "https://github.com/shapeshift/web/blob/3b18ea546c62d22b1baeff5c4c7ee9b4e157693e/packages/hdwallet-core/src/bitcoin.ts#L36",
      "checked": "2026-12-11"
     }
