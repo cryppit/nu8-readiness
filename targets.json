@@ -418,7 +418,7 @@
    "id": "zingolib",
    "name": "Zingo (zingolib)",
    "category": "Wallet",
-   "note": "Open PR #3322 enables NU8 (0x42e13092), Testnet height 4,726,000 and the ZIP 219 wallet rule. The dev branch still locks zcash_protocol 0.11.0.",
+   "note": "Zingo Mobile 3.1.1 (16 Dec) pins a zingolib with NU8 Mainnet activation. zingolib's dev branch now locks zcash_protocol 0.12.1, the first version with NU8.",
    "signals": [
     {
      "kind": "fix",
@@ -434,7 +434,17 @@
    ],
    "evidence": [
     {
-     "label": "dev: zcash_protocol 0.11.0",
+     "label": "Zingo Mobile 3.1.1: NU8 Mainnet activation",
+     "url": "https://github.com/zingolabs/zingo-mobile/releases/tag/zingo-3.1.1-326",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "dev: zcash_protocol 0.12.1",
+     "url": "https://github.com/zingolabs/zingolib/blob/7d2ac47ccacf572a1d542bc2eb00afdc5c3ca3ca/Cargo.lock#L11052-L11053",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "Before: zcash_protocol 0.11.0",
      "url": "https://github.com/zingolabs/zingolib/blob/2cf4cb347703390f42bce1e4da31c64cefa0a395/Cargo.lock#L11010",
      "checked": "2026-12-11"
     }
@@ -482,7 +492,7 @@
    "id": "cake",
    "name": "Cake Wallet and Cupcake (ZEC)",
    "category": "Wallet",
-   "note": "Open PR #3990 \"bump: NU8 ready\". Cake's Zcash support builds on the Zkool engine, which is itself in review for NU8 (#1730).",
+   "note": "The NU8 update (#3990) was merged on 14 Dec and shipped in Cake Wallet 6.7.0 (16 Dec), whose release notes say its Zcash wallets are ready for NU8. Cupcake's own release was not checked.",
    "signals": [
     {
      "kind": "fix",
@@ -494,7 +504,14 @@
     "text": "A code search of the default branch on 12 December found no post-quantum address code.",
     "source": "https://github.com/cake-tech/cake_wallet/tree/acadea4487224c37c8b27249dd09e259dd034d9d",
     "checked": "2026-12-12"
-   }
+   },
+   "evidence": [
+    {
+     "label": "Release 6.7.0: Zcash wallets ready for NU8",
+     "url": "https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   {
    "id": "nozy",
