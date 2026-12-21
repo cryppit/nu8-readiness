@@ -682,18 +682,35 @@
    "id": "edge",
    "name": "Edge",
    "category": "Wallet",
-   "note": "No NU8 branch ID or NU8 change in react-native-zcash (main, 28 Oct) or zcash-native (master, 28 Aug). Where Edge's live Zcash engine takes its branch ID from wasn't traced.",
+   "note": "Edge v4.53.2 (tagged 16 Dec) moved its Zcash engine to zcash-native 0.2.0 (16 Dec, \"Move to zingolib dev for NU8\"). Its lock file takes zcash_protocol 0.12.0 from librustzcash rev 12940db, which has NU8's branch ID 0x42E13092 and the Mainnet height 3,685,000. Earlier builds used react-native-zcash, which has no NU8 change. The app-store rollout of v4.53.2 wasn't checked.",
    "signals": [
     {
-     "kind": "manual",
-     "label": "react-native-zcash: no NU8 found",
-     "url": "https://github.com/EdgeApp/react-native-zcash/tree/c21947a25f2a75fbc1d0b5eb236e00b672c9ea7c",
-     "checked": "2026-12-11"
+     "kind": "code",
+     "ref": "EdgeApp/zcash-native:rust/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in zcash-native's lock file"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash-native 0.2.0 Cargo.lock: zcash_protocol 0.12.0 at librustzcash rev 12940db",
+     "url": "https://github.com/EdgeApp/zcash-native/blob/31c34d948e25fc52df8290207adc40dfddc15d2d/rust/Cargo.lock#L4271-L4273",
+     "checked": "2026-12-22"
     },
     {
-     "kind": "manual",
-     "label": "zcash-native: no NU8 found",
-     "url": "https://github.com/EdgeApp/zcash-native/tree/290d7943cd4d2e347fee19b01dfa2ddc40959a96",
+     "label": "librustzcash rev 12940db: NU8 branch ID 0x42e1_3092 and Mainnet height 3,685,000",
+     "url": "https://github.com/zcash/librustzcash/blob/12940db28d0b19e073d45f3e6cd3c1ea97b9ad55/components/zcash_protocol/src/consensus.rs#L834",
+     "checked": "2026-12-22"
+    },
+    {
+     "label": "Edge v4.53.2 package.json: zcash-native 0.2.0",
+     "url": "https://github.com/EdgeApp/edge-react-gui/blob/b1c5af2f622f97e52b99c17bda3192cb9a7f384c/package.json#L191",
+     "checked": "2026-12-22"
+    },
+    {
+     "label": "Before: react-native-zcash (main, 28 Oct), no NU8 change",
+     "url": "https://github.com/EdgeApp/react-native-zcash/tree/c21947a25f2a75fbc1d0b5eb236e00b672c9ea7c",
      "checked": "2026-12-11"
     }
    ]
@@ -708,7 +725,7 @@
      "kind": "manual",
      "label": "Branch ID from lightwalletd, not hard-coded",
      "url": "https://github.com/brave/brave-core/blob/96b8cfdc418814b64d8be0904ff853b4ca4524dd/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -722,7 +739,7 @@
      "kind": "manual",
      "label": "Branch ID from the node's nextblock",
      "url": "https://github.com/gemwalletcom/wallet/blob/a874c6e9230a55a45e86292da465d0ea8b9634e1/core/crates/gem_zcash/src/provider/preload.rs#L23",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -821,7 +838,7 @@
      "kind": "manual",
      "label": "Golden vectors use 0x77190ad9",
      "url": "https://github.com/vultisig/vultisig-android/blob/29a4004b5c53b901a65fbc3e9ef3773673043706/data/src/test/resources/zcash/zcash-v5-golden.json#L49",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -942,7 +959,7 @@
      "kind": "manual",
      "label": "Ironwood path: branch_id != 0x37A5165B is refused",
      "url": "https://github.com/keepkey/keepkey-firmware/blob/4f94a63b6632be48379c95465b3a9f4ae6e561bb/lib/firmware/fsm_msg_zcash.h#L1038",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -989,7 +1006,7 @@
      "kind": "manual",
      "label": "dev branch, last commit 28 Oct; no NU8 found",
      "url": "https://github.com/zingolabs/zaino/tree/84e115affdac40808bc141fa56c8014f4705fd95",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -997,13 +1014,13 @@
    "id": "trust-wallet-extension",
    "name": "Trust Wallet browser extension",
    "category": "Wallet",
-   "note": "The extension's source isn't public. The Chrome Web Store lists version 26.48.2 (updated 30 Nov). Wallet Core takes the branch ID from the app (see the Trust Wallet Core row), so which branch ID the extension passes after NU8 couldn't be checked. On the NU7 board, users reported (12 and 14 Nov, wallet-core #4910) that extension 26.45.1 still signed ZEC as v4.",
+   "note": "The extension's source isn't public. The Chrome Web Store lists version 26.50.0 (updated 12 Dec, before NU8 activated). Wallet Core takes the branch ID from the app (see the Trust Wallet Core row), so which branch ID the extension passes after NU8 couldn't be checked. On the NU7 board, users reported (12 and 14 Nov, wallet-core #4910) that extension 26.45.1 still signed ZEC as v4.",
    "signals": [
     {
      "kind": "manual",
-     "label": "Chrome Web Store: 26.48.2, updated 30 Nov; source not public",
+     "label": "Chrome Web Store: 26.50.0, updated 12 Dec; source not public",
      "url": "https://chromewebstore.google.com/detail/trust-wallet/egjidjbpglichdcondbcbdnbeeppgdph",
-     "checked": "2026-12-11"
+     "checked": "2026-12-22"
     }
    ],
    "evidence": [
@@ -1141,6 +1158,27 @@
      "label": "Before 2.2.0: engine 0d2afe5, last branch ID NU7 0x7719_0ad9",
      "url": "https://github.com/NoirWallet/zcash-wallet-wasm/blob/0d2afe527ff7bff0c9426fcfdf3b151f5872215d/librustzcash/components/zcash_protocol/src/consensus.rs#L909",
      "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini Wallet (browser extension)",
+   "category": "Wallet",
+   "note": "Its team announced 0.5.9 as NU8-ready on 16 Dec: it shows a Bonsai (post-quantum) balance and can shield from it. The Chrome Web Store lists 0.5.9 (updated 16 Dec). The wallet's source isn't public, so which branch ID it signs with couldn't be checked.",
+   "signals": [
+    {
+     "kind": "manual",
+     "label": "Chrome Web Store: 0.5.9, updated 16 Dec; announced NU8-ready; source not public",
+     "url": "https://chromewebstore.google.com/detail/zucchini-wallet/khaifnjdhfaadfhgbilokobnaalmimad",
+     "checked": "2026-12-22"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Announcement: Zucchini Wallet 0.5.9 is NU8-ready (forum, 16 Dec)",
+     "url": "https://forum.zcashcommunity.com/t/60214",
+     "checked": "2026-12-22"
     }
    ]
   },
