@@ -296,8 +296,12 @@
    "id": "zallet",
    "name": "Zallet (zcashd wallet replacement)",
    "category": "Wallet",
-   "note": "PR #1007 (merged 11 Dec) builds Zallet against the NU8 librustzcash pre-releases and Zebra for the NU8 Testnet (issue #1006). main now locks zcash_protocol 0.12.0-pre.1, the first version with NU8 (0.11.0 stays in the lock for a dependency). Its z_getaddressforaccount default Unified Address includes a Sapling receiver.",
+   "note": "Release v0.1.0-beta.5 (17 Dec) is built on the released librustzcash NU8 crates (zcash_protocol 0.12.1) and rejects Sapling outputs funded from outside the Sapling pool from NU8 (ZIP 219). It ships prebuilt Linux amd64 and arm64 tarballs and .deb packages, so miners and services no longer have to compile it. Its z_getaddressforaccount default Unified Address still includes a Sapling receiver.",
    "signals": [
+    {
+     "kind": "release",
+     "ref": "zcash/zallet@v0.1.0-beta.5"
+    },
     {
      "kind": "fix",
      "ref": "zcash/zallet#1007"
@@ -316,6 +320,11 @@
    ],
    "evidence": [
     {
+     "label": "v0.1.0-beta.5: zcash_protocol 0.12.1",
+     "url": "https://github.com/zcash/zallet/blob/affd7070e504a43aea273197450c25617f6f6ed6/Cargo.lock#L6108-L6109",
+     "checked": "2026-12-22"
+    },
+    {
      "label": "main: zcash_protocol 0.11.0",
      "url": "https://github.com/zcash/wallet/blob/7a6ac77f163caa76a58121769fb6ceadb208085d/Cargo.lock#L6093",
      "checked": "2026-12-11"
@@ -324,8 +333,8 @@
    "sapling": {
     "kind": "adds-sapling",
     "text": "z_getaddressforaccount with no receiver types returns a Unified Address with Orchard, Sapling and P2PKH receivers. ZIP 219 says wallets SHOULD NOT create new Unified Addresses with a Sapling receiver.",
-    "source": "https://github.com/zcash/wallet/blob/7a6ac77f163caa76a58121769fb6ceadb208085d/zallet-core/src/components/json_rpc/methods/get_address_for_account.rs#L149",
-    "checked": "2026-12-11"
+    "source": "https://github.com/zcash/zallet/blob/affd7070e504a43aea273197450c25617f6f6ed6/zallet-core/src/components/json_rpc/methods/get_address_for_account.rs#L155",
+    "checked": "2026-12-22"
    },
    "pq": {
     "kind": "not-yet",
@@ -418,7 +427,7 @@
    "id": "zingolib",
    "name": "Zingo (zingolib)",
    "category": "Wallet",
-   "note": "Zingo Mobile 3.1.1 (16 Dec) pins a zingolib with NU8 Mainnet activation. zingolib's dev branch now locks zcash_protocol 0.12.1, the first version with NU8.",
+   "note": "Zingo Mobile 3.1.1 (16 Dec) and the redesigned desktop wallet Zingo PC 3.1.1 (17 Dec) both ship NU8 for Mainnet at block 3,685,000. zingolib's dev branch locks zcash_protocol 0.12.1, the first version with NU8.",
    "signals": [
     {
      "kind": "fix",
@@ -430,6 +439,10 @@
      "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
      "means": "ready",
      "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "release",
+     "ref": "zingolabs/zingo-pc@zingo-pc-3.1.1-210"
     }
    ],
    "evidence": [
@@ -437,6 +450,11 @@
      "label": "Zingo Mobile 3.1.1: NU8 Mainnet activation",
      "url": "https://github.com/zingolabs/zingo-mobile/releases/tag/zingo-3.1.1-326",
      "checked": "2026-12-18"
+    },
+    {
+     "label": "Zingo PC 3.1.1: NU8 ready on Mainnet at block 3,685,000",
+     "url": "https://github.com/zingolabs/zingo-pc/releases/tag/zingo-pc-3.1.1-210",
+     "checked": "2026-12-22"
     },
     {
      "label": "dev: zcash_protocol 0.12.1",
@@ -517,7 +535,7 @@
    "id": "nozy",
    "name": "NozyWallet",
    "category": "Wallet",
-   "note": "Spends on the NU8 Testnet use branch 0x42E13092 (src/nu8.rs); the wallet reads the activation height from lightwalletd and pins no Mainnet height. Its own zcash_protocol copy knows Nu8. The \"does not arrive\" wording quoted to us was not found in the README; not checked elsewhere.",
+   "note": "CLI v2.4.10 (16 Dec) reads the NU8 activation height from lightwalletd and signs with branch 0x42E13092; the Mainnet server reports block 3,685,000. The wallet pins no Mainnet height itself. Its own zcash_protocol copy knows Nu8.",
    "signals": [
     {
      "kind": "branch",
@@ -527,9 +545,18 @@
      "kind": "context",
      "ref": "LEONINE-DAO/Nozy-wallet#400",
      "label": "Encode NU8 receive addresses as revision 2"
+    },
+    {
+     "kind": "release",
+     "ref": "LEONINE-DAO/Nozy-wallet@v2.4.10"
     }
    ],
    "evidence": [
+    {
+     "label": "v2.4.10: NU8 height from lightwalletd, branch 0x42E13092",
+     "url": "https://github.com/LEONINE-DAO/Nozy-wallet/releases/tag/v2.4.10",
+     "checked": "2026-12-22"
+    },
     {
      "label": "NU8_BRANCH_ID = 0x42E1_3092",
      "url": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/88798b53d267a77c8c2d438d26eb445bd4fa5b84/src/nu8.rs#L18",
@@ -537,10 +564,10 @@
     }
    ],
    "pq": {
-    "kind": "not-yet",
-    "text": "The wallet has no post-quantum addresses yet. A separate Testnet helper, nozy-bonsai, derives them and warns you to use a throwaway seed.",
-    "source": "https://github.com/LEONINE-DAO/Nozy-wallet/blob/88798b53d267a77c8c2d438d26eb445bd4fa5b84/nozy-bonsai/README.md",
-    "checked": "2026-12-12"
+    "kind": "testing",
+    "text": "A separate Mainnet Bonsai wallet with tu1 addresses was merged into the browser extension on 18 Dec, after its latest tagged release (2.0.5). The iOS TestFlight build 1.0.2 is announced with Mainnet Bonsai and a t1 deposit address you sweep into tu1; we have not checked that build.",
+    "source": "https://github.com/LEONINE-DAO/Nozy-wallet/commit/2f4cc69edbb10a9fa4b1963dbc66a077b6840fe9",
+    "checked": "2026-12-22"
    }
   },
   {
@@ -1065,7 +1092,7 @@
    "id": "maya",
    "name": "Maya Protocol (Bifrost ZEC signer)",
    "category": "Swap service",
-   "note": "Read by hand on 13 Dec. Bifrost takes the branch ID from its node's upgrade schedule, and its Rust signer (chain/zec) checks it with BranchId::try_from. Since v1.135.5 (13 Dec) chain/zec pins zcash_protocol =0.12.0-pre.0, which maps 0x42E13092 to NU8, and a test builds and signs at the Testnet NU8 height 4,726,000. The same release stops Sapling outputs after NU8 (ZIP 219).",
+   "note": "Read by hand on 13 Dec. Bifrost takes the branch ID from its node's upgrade schedule, and its Rust signer (chain/zec) checks it with BranchId::try_from. Since v1.135.5 (13 Dec) chain/zec pins zcash_protocol =0.12.0-pre.0, which maps 0x42E13092 to NU8, and a test builds and signs at the Testnet NU8 height 4,726,000. The same release stops Sapling outputs after NU8 (ZIP 219). Live check 22 Dec: Maya has ZEC halted (chain, trading and signing), as it announced before the upgrade. The last Zcash block its nodes observed is 3,681,330, before NU8, so ZEC swaps on Maya stay paused until it resumes.",
    "signals": [
     {
      "kind": "code",
@@ -1095,6 +1122,16 @@
      "label": "v1.135.5: stop Sapling outputs after NU8 (ZIP 219)",
      "url": "https://gitlab.com/mayachain/mayanode/-/commit/1c5ad521323ef2d22a6de0abc00338e8ee481c78",
      "checked": "2026-12-13"
+    },
+    {
+     "label": "22 Dec: HALTZECCHAIN, HALTZECTRADING and HALTSIGNINGZEC set (Mimir)",
+     "url": "https://mayanode.mayachain.info/mayachain/mimir",
+     "checked": "2026-12-22"
+    },
+    {
+     "label": "22 Dec: last Zcash block observed 3,681,330",
+     "url": "https://mayanode.mayachain.info/mayachain/lastblock/ZEC",
+     "checked": "2026-12-22"
     }
    ]
   },
