@@ -261,6 +261,7 @@ class Blocks(unittest.TestCase):
         self.assertEqual(check.pq_problems(ok), [])
         for kind in check.PQ_KINDS:
             self.assertEqual(check.pq_problems({**ok, "kind": kind}), [], kind)
+        self.assertEqual(check.pq_problems({**ok, "kind": "sends"}), [], "pays PQ addresses but cannot hold PQ coins")
         self.assertIn("kind", " ".join(check.pq_problems({**ok, "kind": "ready"})))
         self.assertIn("https", " ".join(check.pq_problems({**ok, "source": "http://x.org"})))
         self.assertIn("checked", " ".join(check.pq_problems({**ok, "checked": "12 Dec"})))

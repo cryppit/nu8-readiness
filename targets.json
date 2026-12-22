@@ -387,7 +387,13 @@
      "url": "https://github.com/zodl-inc/zodl-swift-wallet-sdk/blob/0571cb4e435fcb107541a59f71688268134e8a75/Sources/ZODLSwiftWalletSDK/Constants/ZcashSDK.swift#L153",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "supports",
+    "text": "Release 3.23.0 (18 Dec) creates post-quantum (Bonsai) transparent addresses and receives, holds and spends post-quantum coins, from More → Post Quantum. Seed accounts only: Keystone, Ledger and view-only accounts can't use it yet.",
+    "source": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439",
+    "checked": "2026-12-22"
+   }
   },
   {
    "id": "zodl-android",
@@ -421,7 +427,13 @@
      "url": "https://github.com/zodl-inc/zodl-android-wallet-sdk/blob/21e6931313e5711a045e107c4610853b53e78ab7/backend-lib/Cargo.lock#L8927",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "supports",
+    "text": "Release 3.23.0 (18 Dec) creates post-quantum (Bonsai) transparent addresses and receives, holds and spends post-quantum coins. Seed accounts only: Keystone, Ledger and view-only accounts can't use it yet.",
+    "source": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446",
+    "checked": "2026-12-22"
+   }
   },
   {
    "id": "zingolib",
@@ -468,10 +480,10 @@
     }
    ],
    "pq": {
-    "kind": "not-yet",
-    "text": "A code search of the default branch on 12 December found no post-quantum address code.",
-    "source": "https://github.com/zingolabs/zingolib/tree/fe4d49e6cca4b6785d75b442e9ea3160da0d67b5",
-    "checked": "2026-12-12"
+    "kind": "sends",
+    "text": "Zingo PC 3.1.1 and Zingo Android 3.1.1 (17 Dec) pay post-quantum addresses; the PC notes say receiving and scanning post-quantum funds is not in this release. Zingo iOS is still 3.1.0 on the App Store, and the CLI has it only in the zingolib 9.0.0-rc.0 pre-release.",
+    "source": "https://github.com/zingolabs/zingo-pc/releases/tag/zingo-pc-3.1.1-210",
+    "checked": "2026-12-22"
    }
   },
   {
@@ -500,10 +512,10 @@
     }
    ],
    "pq": {
-    "kind": "testing",
-    "text": "Pre-release 6.40.0-rc.1 (12 December) pays post-quantum addresses, spends post-quantum coins, shows them and finds payments to them. No stable release has it yet.",
-    "source": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.0-rc.1",
-    "checked": "2026-12-12"
+    "kind": "supports",
+    "text": "Release 6.40.1 (17 Dec; App Store and Google Play on 19 Dec) pays post-quantum addresses, spends post-quantum coins and finds payments to post-quantum addresses.",
+    "source": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.1",
+    "checked": "2026-12-22"
    }
   },
   {
@@ -909,7 +921,13 @@
      "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/4237f81bccaf325daf3cb682d938aa76869ac14f/rust/apps/zcash/src/pczt/mod.rs#L282",
      "checked": "2026-12-11"
     }
-   ]
+   ],
+   "pq": {
+    "kind": "not-yet",
+    "text": "Firmware 4.0.6 (22 Dec) supports NU8. Its source has Bonsai signing, but only in the Cypherpunk firmware build, and no companion wallet offers it yet (Zodl's post-quantum accounts exclude Keystone).",
+    "source": "https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/4.0.6",
+    "checked": "2026-12-22"
+   }
   },
   {
    "id": "ledger-app",
@@ -1176,9 +1194,9 @@
    ],
    "pq": {
     "kind": "supports",
-    "text": "Release 2.2.0 (13 Dec) adds post-quantum (Bonsai) transfers and moving funds into them. On Mainnet they wait for NU8 activation and a flag Noir sets per install channel.",
-    "source": "https://github.com/NoirWallet/noir-wallet/releases/tag/v2.2.0",
-    "checked": "2026-12-14"
+    "text": "Release 2.2.0 (13 Dec) added post-quantum (Bonsai) transfers and moving funds into them; a change merged on 17 Dec turned it on for Mainnet in the Chrome Web Store build, now 2.3.0 (21 Dec). Noir can switch it off with a server-side flag, which this board does not read.",
+    "source": "https://github.com/NoirWallet/noir-wallet/releases/tag/v2.3.0",
+    "checked": "2026-12-22"
    },
    "evidence": [
     {

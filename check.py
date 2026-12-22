@@ -38,7 +38,7 @@ UA = "cryppit-nu8-readiness/0 (read-only; local)"
 STATUSES = ("ready", "in-review", "not-ready", "watch", "unknown")
 SAPLING_KEYS = ("kind", "text", "source", "checked")
 SAPLING_KINDS = ("adds-sapling", "refuses", "enforces")
-PQ_KINDS = ("supports", "testing", "validates", "not-yet", "n/a")  # post-quantum addresses (ZIP 273), read by hand
+PQ_KINDS = ("supports", "sends", "testing", "validates", "not-yet", "n/a")  # post-quantum addresses (ZIP 273), read by hand
 EVIDENCE_KEYS = ("label", "url", "checked")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 

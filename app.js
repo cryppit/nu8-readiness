@@ -25,11 +25,12 @@ const SAPLING = {
 };
 // Post-quantum transparent addresses (ZIP 273), read by hand. A separate level from NU8 compatibility: a project
 // without them still works after NU8 activates.
-const PQ = { supports: "Supports", testing: "In testing", validates: "Validates", "not-yet": "Not yet", "n/a": "Not applicable" };
-const PQ_CSS = { supports: "fixed", testing: "in-review", validates: "fixed", "not-yet": "unknown", "n/a": "unknown" };
-const PQ_GLYPH = { supports: "✓", testing: "◐", validates: "✓", "not-yet": "–", "n/a": "–" };
+const PQ = { supports: "Supports", sends: "Pays only", testing: "In testing", validates: "Validates", "not-yet": "Not yet", "n/a": "Not applicable" };
+const PQ_CSS = { supports: "fixed", sends: "in-review", testing: "in-review", validates: "fixed", "not-yet": "unknown", "n/a": "unknown" };
+const PQ_GLYPH = { supports: "✓", sends: "◑", testing: "◐", validates: "✓", "not-yet": "–", "n/a": "–" };
 const PQ_MEANS = {
   supports: "A stable release can create or derive, show, receive to and send from post-quantum transparent addresses.",
+  sends: "It can pay a post-quantum address, but it cannot receive, hold or spend post-quantum coins yet.",
   testing: "The support is in a pre-release or a Testnet build, not in a stable release yet.",
   validates: "A node that checks and relays post-quantum transactions. It holds no keys, so it has no addresses.",
   "not-yet": "We read the source and found no post-quantum address support. It still works at NU8 if it is NU8 compatible.",
@@ -134,8 +135,8 @@ function strip() {
   $("checked").textContent = `Last checked: ${when(data.checked_at)}.`;
   $("top-checked").textContent = `checked ${short(day(data.checked_at))}, ${data.checked_at.slice(11, 16)} UTC`;
   $("tip").textContent = fmt(c.tip);
-  const pqOn = data.rows.filter((r) => r.pq && (r.pq.kind === "supports" || r.pq.kind === "testing")).length;
-  $("live-text").textContent = `${ready} of ${total} tracked projects are NU8 compatible in their source; ${pqOn} support post-quantum addresses or are testing them`;
+  const pqOn = data.rows.filter((r) => r.pq && (r.pq.kind === "supports" || r.pq.kind === "sends" || r.pq.kind === "testing")).length;
+  $("live-text").textContent = `${ready} of ${total} tracked projects are NU8 compatible in their source; ${pqOn} support or pay post-quantum addresses, or are testing them`;
   $("bar").setAttribute("aria-label", ORDER.map((s) => `${LABEL[s]} ${data.counts[s] || 0}`).join(", "));
   $("bar").replaceChildren(...["ready", "in-review", "watch", "unknown", "not-ready"].filter((s) => data.counts[s]).map((s) => {
     const b = el("span", { class: `b-${CSS[s]}`, title: `${LABEL[s]}: ${data.counts[s]}` });
