@@ -11,3 +11,4 @@
 .sap-adds-sapling .sap-kind { color: var(--warn); }
 .sap-refuses .sap-kind, .sap-enforces .sap-kind { color: var(--yes); }
 .err { background: rgba(255, 255, 255, 0.05); border-radius: 6px; padding: 8px 10px; font-size: 13px; overflow-wrap: anywhere; color: #f1f2ff; }
+.hero .banner { margin-top: 14px; }

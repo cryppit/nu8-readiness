@@ -1,7 +1,7 @@
 # NU8 readiness
 
 Which Zcash wallets, signers, libraries and nodes know NU8, from their public source. Built from the
-[NU7 readiness board](https://github.com/cryppit/nu7-readiness) (same design, same MIT licence). Live at https://cryppit.github.io/nu8-readiness/, re-checked every three hours.
+[NU7 readiness board](https://github.com/cryppit/nu7-readiness) (same design, same MIT licence). Live at https://cryppit.github.io/nu8-readiness/. The check is scheduled every three hours, but GitHub often runs scheduled jobs later, so the page can be several hours old; it shows when it was last checked. Part of [Zcash readiness](https://cryppit.github.io/zcash-readiness/), with the Sapling exit board.
 
 **Source-checked, not real sends.** Every status comes from reading code, release tags and issues. Nothing here was
 tested by sending ZEC on Testnet or Mainnet.
