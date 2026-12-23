@@ -40,6 +40,7 @@ SAPLING_KEYS = ("kind", "text", "source", "checked")
 SAPLING_KINDS = ("adds-sapling", "refuses", "enforces")
 PQ_KINDS = ("supports", "sends", "testing", "validates", "not-yet", "n/a")  # post-quantum addresses (ZIP 273), read by hand
 EVIDENCE_KEYS = ("label", "url", "checked")
+ERROR_KEYS = ("text", "seen", "plain", "source", "checked")  # an exact send error someone reported, and what it means
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 Fetch = Callable[[str], Any]
@@ -171,6 +172,20 @@ def pq_problems(block: dict) -> list[str]:
     return block_problems(block, PQ_KINDS)
 
 
+def error_problems(e: dict) -> list[str]:
+    """What is wrong with an `errors` entry: {text: the exact error, seen: where and when, plain: what it means for the
+    user, source: where it was reported, checked: when we read that report}."""
+    problems = [f"unknown key {k!r}" for k in e if k not in ERROR_KEYS]
+    for key in ("text", "seen", "plain"):
+        if not (isinstance(e.get(key), str) and e[key].strip()):
+            problems.append(f"{key} must be a non-empty string")
+    if not (isinstance(e.get("source"), str) and e["source"].startswith("https://")):
+        problems.append("source must be an https:// link")
+    if not (isinstance(e.get("checked"), str) and DATE_RE.fullmatch(e["checked"])):
+        problems.append("checked must be a YYYY-MM-DD date")
+    return problems
+
+
 def evidence_problems(items: list) -> list[str]:
     """What is wrong with a row's `evidence` list: the pinned file lines, tags and issues read by hand."""
     problems = []
@@ -238,7 +253,7 @@ def evaluate(targets: dict, fetch: Fetch, now: dt.datetime) -> dict:
         chain = {**chain_state(None), "error": str(e)[:160]}
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUSES}
     return {"checked_at": iso(now), "branch_id": NU8_BRANCH_ID, "previous_branch_id": NU7_BRANCH_ID, "chain": chain,
-            "counts": counts, "rows": rows, "unchecked": targets.get("unchecked", [])}
+            "counts": counts, "rows": rows, "unchecked": targets.get("unchecked", []), "errors": targets.get("errors", [])}
 
 
 def main(argv: list[str]) -> int:
@@ -253,6 +268,9 @@ def main(argv: list[str]) -> int:
             print(f"{row['id']}: sapling block: {problem}", file=sys.stderr)
         for problem in evidence_problems(row.get("evidence", [])):
             print(f"{row['id']}: {problem}", file=sys.stderr)
+    for e in targets.get("errors", []):
+        for problem in error_problems(e):
+            print(f"error {e.get('text')!r}: {problem}", file=sys.stderr)
     result = evaluate(targets, http_json, dt.datetime.now(dt.timezone.utc))
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w") as f:

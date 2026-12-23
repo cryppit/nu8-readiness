@@ -238,6 +238,12 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(out["counts"], {"ready": 1, "in-review": 1, "not-ready": 1, "watch": 2, "unknown": 1})
         self.assertEqual(out["unchecked"], [{"name": "X", "url": "https://example.org/x"}])
 
+    def test_errors_are_passed_through(self):
+        e = {"text": "t", "seen": "s", "plain": "p", "source": "https://x.org", "checked": "2026-12-23"}
+        fetch = lambda url: {"data": {"best_block_height": 3_700_000}}  # noqa: E731
+        self.assertEqual(check.evaluate({"rows": [], "errors": [e]}, fetch, NOW)["errors"], [e])
+        self.assertEqual(check.evaluate({"rows": []}, fetch, NOW)["errors"], [])
+
     def test_chain_failure_is_reported_not_guessed(self):
         def failing(url):
             raise OSError("down")
@@ -267,6 +273,17 @@ class Blocks(unittest.TestCase):
         self.assertIn("checked", " ".join(check.pq_problems({**ok, "checked": "12 Dec"})))
         self.assertIn("text", " ".join(check.pq_problems({**ok, "text": " "})))
         self.assertIn("unknown key", " ".join(check.pq_problems({**ok, "status": "x"})))
+
+    def test_error_problems(self):
+        ok = {"text": "incorrect consensus branch id", "seen": "An old Zkool build, after NU7",
+              "plain": "This app needs an update before it can send.", "source": "https://forum.zcashcommunity.com/t/59146/13",
+              "checked": "2026-12-23"}
+        self.assertEqual(check.error_problems(ok), [])
+        for key in ("text", "seen", "plain"):
+            self.assertIn(key, " ".join(check.error_problems({**ok, key: " "})), key)
+        self.assertIn("https", " ".join(check.error_problems({**ok, "source": "http://x.org"})))
+        self.assertIn("checked", " ".join(check.error_problems({**ok, "checked": "23 Dec"})))
+        self.assertIn("unknown key", " ".join(check.error_problems({**ok, "fix": "x"})))
 
     def test_evidence_problems(self):
         ok = [{"label": "l", "url": "https://github.com/o/r/blob/abc/f#L1", "checked": "2026-12-11"}]
@@ -323,6 +340,14 @@ class TargetsFile(unittest.TestCase):
         for u in self.targets["unchecked"]:
             self.assertTrue(u["name"].strip())
             self.assertTrue(u["url"].startswith("https://"))
+
+    def test_errors_are_well_formed_and_distinct(self):
+        errors = self.targets["errors"]
+        self.assertTrue(errors)
+        for e in errors:
+            self.assertEqual(check.error_problems(e), [], e.get("text"))
+        texts = [e["text"] for e in errors]
+        self.assertEqual(len(texts), len(set(texts)), "each error text once")
 
     def test_api_calls_fit_the_unauthenticated_limit(self):
         calls = sum(1 for r in self.targets["rows"] for s in r["signals"] if s["kind"] in ("fix", "blocker", "release", "context"))

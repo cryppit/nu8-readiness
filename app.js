@@ -170,6 +170,15 @@ function saplingList() {
     el("p", { class: "links" }, el("a", { href: r.sapling.source, rel: "noopener" }, "Source"), ` · checked ${short(r.sapling.checked)}`))));
 }
 
+function errorsList() {
+  const items = (data.errors || []).map((e) => el("li", { class: "panel card err-card" },
+    el("p", { class: "err mono" }, e.text),
+    el("p", {}, el("b", {}, "What it means: "), e.plain),
+    el("p", {}, el("b", {}, "Seen: "), e.seen),
+    el("p", { class: "links" }, el("a", { href: e.source, rel: "noopener" }, "Where it was reported"), ` · checked ${short(e.checked)}`)));
+  $("error-list").replaceChildren(...(items.length ? items : [el("li", { class: "panel card" }, el("p", {}, "No errors reported yet."))]));
+}
+
 function uncheckedList() {
   const items = (data.unchecked || []).map((u) => el("li", {}, el("a", { href: u.url, rel: "noopener" }, u.name)));
   $("unchecked-list").replaceChildren(...(items.length ? items : [el("li", {}, "None: every project from the NU7 board now has a row.")]));
@@ -183,7 +192,7 @@ function openFromHash() {
 deadlinesList(null);
 fetch("data/status.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then((d) => { data = d; strip(); deadlinesList(d.chain); filters(); render(); saplingList(); uncheckedList(); openFromHash(); })
+  .then((d) => { data = d; strip(); deadlinesList(d.chain); filters(); render(); errorsList(); saplingList(); uncheckedList(); openFromHash(); })
   .catch((e) => {
     $("live-text").textContent = "The latest check could not be loaded";
     $("rows").replaceChildren(el("p", { class: "empty error" }, `The latest check could not be loaded (${e.message}). Run python3 check.py, then serve this folder.`));

@@ -1,5 +1,5 @@
 {
- "about": "Rows the checker evaluates for NU8 (ZIP 280, Draft). Signal kinds: branch (owner/repo:path on the default branch: names NU8's 0x42E13092 = ready, names only earlier branch IDs = not ready, names none = watch), code (a regex that means ready or not-ready), blocker (issue: open = not ready), fix (PR: merged = ready, open = in review), release (owner/repo@tag published = ready), context (shown, never decides), manual (a dated note with a link). `evidence` lists the pinned lines read by hand on 2026-12-11; `sapling` is a ZIP 219 note; `pq` is post-quantum address support (ZIP 273), read by hand and kept apart from NU8 compatibility. Source-checked, not real sends.",
+ "about": "Rows the checker evaluates for NU8 (ZIP 280, Draft). Signal kinds: branch (owner/repo:path on the default branch: names NU8's 0x42E13092 = ready, names only earlier branch IDs = not ready, names none = watch), code (a regex that means ready or not-ready), blocker (issue: open = not ready), fix (PR: merged = ready, open = in review), release (owner/repo@tag published = ready), context (shown, never decides), manual (a dated note with a link). `evidence` lists the pinned lines read by hand on 2026-12-11; `sapling` is a ZIP 219 note; `pq` is post-quantum address support (ZIP 273), read by hand and kept apart from NU8 compatibility. `errors` lists exact send errors people reported, with the plain meaning (the same wording as Send Guard 2.1.0). Source-checked, not real sends.",
  "rows": [
   {
    "id": "zebra",
@@ -1448,5 +1448,21 @@
    ]
   }
  ],
- "unchecked": []
+ "unchecked": [],
+ "errors": [
+  {
+   "text": "incorrect consensus branch id",
+   "seen": "An older Zkool build, sending after NU7 (reported 9 December 2026). Updating the app fixed it.",
+   "plain": "This app needs an update before it can send. Your ZEC is safe: the network refused the transaction, so nothing was sent.",
+   "source": "https://forum.zcashcommunity.com/t/59146/13",
+   "checked": "2026-12-23"
+  },
+  {
+   "text": "transaction did not pass consensus validation: transaction uses an incorrect consensus branch id",
+   "seen": "Zonp, every send after NU8 (reported 20 December 2026). It builds on zcash-android-sdk 6.0.0, the newest on Maven Central then, whose librustzcash predates NU8; Zonp switched sending off until an NU8-ready SDK ships.",
+   "plain": "This app needs an update before it can send. Your ZEC is safe: the network refused the transaction, so nothing was sent.",
+   "source": "https://forum.zcashcommunity.com/t/60333",
+   "checked": "2026-12-23"
+  }
+ ]
 }

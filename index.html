@@ -10,8 +10,8 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#04061a">
-<link rel="stylesheet" href="style.css?v=20261214">
-<link rel="stylesheet" href="nu8.css?v=20261214">
+<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="nu8.css?v=20261223">
 </head>
 <body data-page="home">
 <header class="top">
@@ -20,7 +20,7 @@
     <span class="crumb">NU8 readiness</span>
     <span class="checked" id="top-checked"></span>
   </div>
-  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#dates">Dates</a><a href="#board">Board</a><a href="#sapling">Sapling</a><a href="#custodians">Exchanges</a><a href="#changes">What NU8 changes</a><a href="#unchecked">Not checked yet</a></div></nav>
+  <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#dates">Dates</a><a href="#board">Board</a><a href="#errors">Errors</a><a href="#sapling">Sapling</a><a href="#custodians">Exchanges</a><a href="#changes">What NU8 changes</a><a href="#unchecked">Not checked yet</a></div></nav>
 </header>
 <main class="wrap">
   <section class="hero">
@@ -56,6 +56,10 @@
   </div>
   <div class="tally legend" id="legend"></div>
   <div class="tally legend" id="pq-legend"></div>
+
+  <h2 id="errors">Errors you might see</h2>
+  <p class="sub">Exact errors people reported when an app couldn't send after an upgrade, and what each one means. They come from the network refusing a transaction the app signed for an older upgrade, so nothing was sent and the ZEC is still where it was. The words an app shows can differ from the node's; we add each one as it is reported.</p>
+  <ul class="cards" id="error-list"></ul>
 
   <h2 id="sapling">Sapling closes to new deposits</h2>
   <p class="sub">ZIP 219 (Draft, part of NU8). From NU8 activation a transaction's Sapling value balance must not be negative, so value can leave the Sapling pool or move inside it, but not enter it, and coinbase can't pay a Sapling output. Wallets must not build a transaction with Sapling outputs funded from outside Sapling (transparent, Orchard or Ironwood inputs), and should stop putting Sapling receivers in new Unified Addresses. Paying a plain Sapling address (<span class="mono">zs1…</span>) from transparent or Orchard funds stops working.</p>
@@ -97,7 +101,7 @@
     <p>NU8 and its ZIPs are drafts; heights, IDs and rules can change. First version, 11 December 2026. Run by <a href="https://github.com/cryppit">Cryppit</a>.</p>
   </footer>
 </main>
-<script src="nu8.js?v=20261214"></script>
-<script src="app.js?v=20261214"></script>
+<script src="nu8.js?v=20261223"></script>
+<script src="app.js?v=20261223"></script>
 </body>
 </html>

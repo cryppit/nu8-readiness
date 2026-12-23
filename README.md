@@ -42,6 +42,10 @@ and Maya), `code` (a regex that `means` ready or not-ready), `blocker` (issue),
 Every row also has `evidence`: the file lines, tags and issues read by hand on 11 Dec, pinned to a commit or tag.
 Rows may have a `sapling` block (ZIP 219), shown in the page's "Sapling closes to new deposits" section.
 
+`errors` (top level) lists exact send errors people reported (`text`, where and when it was `seen`, a `source` link and
+the date it was `checked`), each with its `plain` meaning in the same words as Send Guard 2.1.0. They are shown in the
+page's "Errors you might see" section and never change a row's status.
+
 "Ready" is source-level. A Mainnet release also has to carry the Mainnet height, 3,685,000.
 
 ## Run it
