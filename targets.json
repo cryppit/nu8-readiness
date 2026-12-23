@@ -1446,6 +1446,47 @@
      "checked": "2026-12-11"
     }
    ]
+  },
+  {
+   "id": "btcpay-zcash",
+   "name": "BTCPay Server Zcash plugin",
+   "category": "Payment processor",
+   "note": "BTCPay Server's Zcash Docker setups (btcpayserver-docker's zcash.yml and zcash-fullnode.yml) and the plugin's own example pin zkool-graphql 6.37.0, and the full-node setup also pins Zebra 7.1.0 and lightwalletd v0.6.3, all from before NU8. A public report on 22 Dec reproduced 6.37.0 failing to read transactions made after NU8, so stores on these pins can miss payments made since 17 Dec; zkool 6.41.0 (22 Dec) reads them. Ready once the Docker pin moves to zkool 6.41 or later.",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "btcpayserver/btcpayserver-docker:docker-compose-generator/docker-fragments/zcash.yml",
+     "pattern": "hhanh00/zkool-graphql:6\\.(4[1-9]|[5-9][0-9])",
+     "means": "ready",
+     "label": "zkool-graphql 6.41 or later pinned (the first release seen reading NU8 transactions)"
+    },
+    {
+     "kind": "blocker",
+     "ref": "btcpay-zcash/btcpayserver-zcash-plugin#27"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "zcash.yml: zkool-graphql:6.37.0",
+     "url": "https://github.com/btcpayserver/btcpayserver-docker/blob/cc4dc3f39b565c7b8857bfbc3969772c06637a46/docker-compose-generator/docker-fragments/zcash.yml#L5",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "zcash-fullnode.yml: zebra:7.1.0",
+     "url": "https://github.com/btcpayserver/btcpayserver-docker/blob/cc4dc3f39b565c7b8857bfbc3969772c06637a46/docker-compose-generator/docker-fragments/zcash-fullnode.yml#L40",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "zcash-fullnode.yml: lightwalletd:v0.6.3",
+     "url": "https://github.com/btcpayserver/btcpayserver-docker/blob/cc4dc3f39b565c7b8857bfbc3969772c06637a46/docker-compose-generator/docker-fragments/zcash-fullnode.yml#L57",
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "plugin example: zkool-graphql:6.37.0",
+     "url": "https://github.com/btcpay-zcash/btcpayserver-zcash-plugin/blob/dc87c59965cab4f2ea9c8ba07c8a5f1e016da634/docs/zcash-zkool.custom.yml#L5",
+     "checked": "2026-12-23"
+    }
+   ]
   }
  ],
  "unchecked": [],
