@@ -885,14 +885,11 @@
    "id": "keystone",
    "name": "Keystone 3 firmware",
    "category": "Hardware wallet",
-   "note": "NU8 and Bonsai signing were merged on master on 15 Dec (#2356, #2373, #2374), using a Valar Group librustzcash fork that knows NU8's branch ID. No firmware release has it yet: the latest, 4.0.2 (24 Nov), uses zcash_protocol 0.11.0 from crates.io, which rejects NU8 PCZTs as an unsupported format.",
+   "note": "Firmware 4.0.6 (22 Dec) adds NU8 (\"Support Zcash NU8\" in its changelog), with the NU8 and Bonsai signing merged on master on 15 Dec (#2356, #2373, #2374), built on a Valar Group librustzcash fork that knows NU8's branch ID. Earlier firmware, up to 4.0.2 (24 Nov), uses zcash_protocol 0.11.0 from crates.io and rejects NU8 PCZTs as an unsupported format, so a Keystone 3 needs 4.0.6.",
    "signals": [
     {
-     "kind": "code",
-     "ref": "KeystoneHQ/keystone3-firmware:rust/Cargo.lock",
-     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
-     "means": "ready",
-     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+     "kind": "release",
+     "ref": "KeystoneHQ/keystone3-firmware@4.0.6"
     },
     {
      "kind": "context",
@@ -906,6 +903,11 @@
     }
    ],
    "evidence": [
+    {
+     "label": "4.0.6 changelog: Support Zcash NU8",
+     "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/c4105980e7b216e3cfbe1eebddae3a3ea86ece63/CHANGELOG.md#L1-L24",
+     "checked": "2026-12-24"
+    },
     {
      "label": "master Cargo.lock: zcash_protocol from the Valar Group fork (knows NU8)",
      "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/500d3aa01653f732d7f810d3198485096d95346e/rust/Cargo.lock#L6212",
@@ -933,14 +935,14 @@
    "id": "ledger-app",
    "name": "Ledger Zcash app (LedgerHQ/app-zcash)",
    "category": "Hardware wallet",
-   "note": "Main accepts NU8's branch ID since 10 Dec (\"feat(consensus): accept the NU8 consensus branch id\", version 3.12.0), using a fork of librustzcash. Ledger publishes app versions through Ledger Live, and its source doesn't show whether 3.12.0 is published yet.",
+   "note": "Main accepts NU8's branch ID since 10 Dec (3.12.0, \"Accept the NU8 consensus branch id\"), built on a fork of librustzcash until a published release carries NU8. Ledger has tagged 3.12.0 for Nano X and Stax; Ledger publishes app versions through Ledger Live, so update the Zcash app there.",
    "signals": [
     {
      "kind": "code",
-     "ref": "LedgerHQ/app-zcash:Cargo.lock",
-     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "ref": "LedgerHQ/app-zcash:CHANGELOG.md",
+     "pattern": "(?i)accept the NU8 consensus branch id",
      "means": "ready",
-     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+     "label": "Changelog: 3.12.0 accepts the NU8 consensus branch id"
     },
     {
      "kind": "context",
@@ -954,6 +956,11 @@
     }
    ],
    "evidence": [
+    {
+     "label": "3.12.0 changelog: accept the NU8 consensus branch id",
+     "url": "https://github.com/LedgerHQ/app-zcash/blob/3cabb65494fa76b496f0886828a092c7883c1737/CHANGELOG.md#L3-L8",
+     "checked": "2026-12-24"
+    },
     {
      "label": "Main: accept the NU8 consensus branch id (10 Dec)",
      "url": "https://github.com/LedgerHQ/app-zcash/commit/ed95c00b",
@@ -1157,17 +1164,26 @@
    "id": "swapkit",
    "name": "SwapKit (@swapkit/utxo-signer)",
    "category": "Swap service",
-   "note": "The Zcash toolbox picks the branch ID by height from @swapkit/utxo-signer's table, which ends at NU7 (0x77190AD9). SwapKit's SDK source is private, so this reads the published npm package 3.4.1 (3 Dec), which @swapkit/toolboxes 7.0.0 (9 Dec) and the public swapkit/wallets lock file use.",
+   "note": "The Zcash toolbox picks the branch ID by height from @swapkit/utxo-signer. 3.5.0 (16 Dec) adds NU8 (0x42E13092 at block 3,685,000), and @swapkit/toolboxes 7.1.0 (16 Dec) depends on it; 3.4.1 and toolboxes 7.0.0 end at NU7. SwapKit's SDK source is private, so this row reads the published npm packages and can't show which apps have moved to toolboxes 7.1.0; the public swapkit/wallets lock file still pins 3.4.1.",
    "signals": [
     {
-     "kind": "code",
-     "ref": "swapkit/wallets:bun.lock",
-     "pattern": "\"@swapkit/utxo-signer@3\\.4\\.1\"",
-     "means": "not-ready",
-     "label": "@swapkit/utxo-signer 3.4.1 (branch table ends at NU7)"
+     "kind": "manual",
+     "label": "npm @swapkit/utxo-signer 3.5.0 declares NU8 (0x42E13092) at block 3,685,000",
+     "url": "https://unpkg.com/@swapkit/utxo-signer@3.5.0/dist/types/zcash.d.ts",
+     "checked": "2026-12-24"
     }
    ],
    "evidence": [
+    {
+     "label": "@swapkit/toolboxes 7.1.0 (16 Dec) depends on @swapkit/utxo-signer 3.5.0",
+     "url": "https://unpkg.com/@swapkit/toolboxes@7.1.0/package.json",
+     "checked": "2026-12-24"
+    },
+    {
+     "label": "Public swapkit/wallets lock file still pins @swapkit/utxo-signer 3.4.1",
+     "url": "https://github.com/swapkit/wallets/blob/1eb4ca3eb518a3e4f562d935c67f1acb3bce31d4/bun.lock#L1419",
+     "checked": "2026-12-24"
+    },
     {
      "label": "utxo-signer 3.4.1: ZcashConsensusBranchId ends at NU7 (1998129881 = 0x77190AD9)",
      "url": "https://unpkg.com/@swapkit/utxo-signer@3.4.1/dist/types/zcash.d.ts",
