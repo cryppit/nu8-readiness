@@ -1401,7 +1401,7 @@
    "id": "zcash-mit-sdks",
    "name": "Original Zcash Android and Swift SDKs (MIT)",
    "category": "Wallet SDK",
-   "note": "Unmaintained: both READMEs carry an End of Support notice (development moved to the Zodl SDKs) and both end at 4.0.0. Their lock files have zcash_protocol 0.10.5 (Android) and 0.10.4 (Swift): no NU7 or NU8. Apps still on them need to move.",
+   "note": "Unmaintained upstream: both READMEs carry an End of Support notice (development moved to the Zodl SDKs) and both end at 4.0.0. Their lock files have zcash_protocol 0.10.5 (Android) and 0.10.4 (Swift): no NU7 or NU8. Zec.rocks now maintains forks of both (next row), with NU7 and NU8 in 5.0.0, not yet released. Apps still on 4.0.0 need to move.",
    "signals": [
     {
      "kind": "code",
@@ -1438,6 +1438,55 @@
      "label": "Swift: zcash_protocol 0.10.4",
      "url": "https://github.com/zcash/zcash-swift-wallet-sdk/blob/ebd0adda8e7328f4ca2c988fb615a222f54f14f3/Cargo.lock#L7514",
      "checked": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "zecrocks-mit-sdks",
+   "name": "Zec.rocks forks of the original Android and Swift SDKs (MIT)",
+   "category": "Wallet SDK",
+   "note": "Zec.rocks took over maintenance of the original MIT-licensed SDKs. On main, both lock files have zcash_protocol 0.12.1 (NU8). 5.0.0 is not released yet: the release pull requests are open, the Swift SDK has synced and sent a shielded payment on Testnet under NU8, Android has had no live network test, neither has been tested on Mainnet, and Android is not on Maven Central yet (likely as rocks.zec.android). 5.0.0 continues from 4.0.0, so it is not a drop-in replacement for the Zodl SDKs (Zec.rocks, forum t/60333 post 8, 24 Dec).",
+   "signals": [
+    {
+     "kind": "code",
+     "ref": "zecrocks/zcash-android-wallet-sdk:backend-lib/Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "code",
+     "ref": "zecrocks/zcash-swift-wallet-sdk:Cargo.lock",
+     "pattern": "name = \"zcash_protocol\"\\nversion = \"0\\.(1[2-9]|[2-9][0-9])\\.",
+     "means": "ready",
+     "label": "zcash_protocol 0.12 or later in the lock file (the first version with NU8)"
+    },
+    {
+     "kind": "context",
+     "ref": "zecrocks/zcash-android-wallet-sdk#6",
+     "label": "Release 5.0.0 (Android), open"
+    },
+    {
+     "kind": "context",
+     "ref": "zecrocks/zcash-swift-wallet-sdk#5",
+     "label": "Release 5.0.0 (Swift), open"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Android: zcash_protocol 0.12.1",
+     "url": "https://github.com/zecrocks/zcash-android-wallet-sdk/blob/60af3f4f39edf83e7860185548ba6a9e6642ae9a/backend-lib/Cargo.lock#L7941",
+     "checked": "2026-12-24"
+    },
+    {
+     "label": "Swift: zcash_protocol 0.12.1",
+     "url": "https://github.com/zecrocks/zcash-swift-wallet-sdk/blob/4730529e01bb5940345cae33b21827b963e261f4/Cargo.lock#L7679",
+     "checked": "2026-12-24"
+    },
+    {
+     "label": "Status from Zec.rocks",
+     "url": "https://forum.zcashcommunity.com/t/60333/8",
+     "checked": "2026-12-24"
     }
    ]
   },
