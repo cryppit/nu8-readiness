@@ -1565,10 +1565,17 @@
   },
   {
    "text": "transaction did not pass consensus validation: transaction uses an incorrect consensus branch id",
-   "seen": "Zonp, every send after NU8 (reported 20 December 2026). It builds on zcash-android-sdk 6.0.0, the newest on Maven Central then, whose librustzcash predates NU8; Zonp switched sending off until an NU8-ready SDK ships.",
-   "plain": "This app needs an update before it can send. Your ZEC is safe: the network refused the transaction, so nothing was sent.",
-   "source": "https://forum.zcashcommunity.com/t/60333",
-   "checked": "2026-12-23"
+   "seen": "Zonp, every send after NU8 (reported 20 December 2026). It builds on zcash-android-sdk 6.0.0, the newest on Maven Central then, whose librustzcash predates NU8; Zonp switched sending off until an NU8-ready SDK ships. On 25 December its developer reported that Zonp 1.5.0 supports NU8 and has sent shielded payments on Mainnet (forum post 9).",
+   "plain": "Update Zonp to 1.5.0 or later: its developer says that version sends after NU8. Your ZEC is safe: the network refused the transaction, so nothing was sent.",
+   "source": "https://forum.zcashcommunity.com/t/60333/9",
+   "checked": "2026-12-25"
+  },
+  {
+   "text": "Sending… (never finishes, no transaction ID)",
+   "seen": "Vizor, after NU8 (reported 24 December 2026). The ZEC never left and there was no transaction ID. Removing the account and adding it back from the seed phrase, so the wallet synced from scratch, fixed it. The cause (the wallet synced past NU8 on an older build) is a guess, not confirmed.",
+   "plain": "If there is no transaction ID and your balance is still there, nothing was sent. First check that your seed phrase is backed up and correct. Then remove the account, add it back and let it sync again.",
+   "source": "https://forum.zcashcommunity.com/t/60341/13",
+   "checked": "2026-12-24"
   }
  ]
 }
